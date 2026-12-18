@@ -1,0 +1,72 @@
+{
+  "_hinweis": "Praxis-Workshop als Vertiefung. url und modules bitte füllen: url = Verkaufs- oder Buchungsseite (sonst WORKSHOP_URL aus der .env); modules = Inhalte des Workshops, je Modul title, text und lessons (Schlüssel der Arena-Lektionen, bei denen das Modul als Vertiefung erscheint: long, short, lev, call, put, stop, size, crypto, insider, analyst, earnings, volume, forex, costs, fundCreate). Leere modules: Der Workshop erscheint nur als Karte mit intro.",
+  "title": "Praxis-Workshop mit Florian Homm",
+  "price": "299 €",
+  "url": "",
+  "intro": "Vom Üben in der Arena zur eigenen Vorgehensweise: Im Praxis-Workshop setzen Sie Analyse, Risiko-Management und Short-Strategien Schritt für Schritt um, mit echten Fällen und Florians Erfahrung.",
+  "modules": [
+    {
+      "title": "Marktlage lesen und Chancen finden",
+      "text": "Wie Florian Homm Märkte, Sektoren und Smart-Money-Signale liest und daraus eine Shortlist baut. Mit den Werkzeugen aus Radar, Chancen des Tages und Smart Money.",
+      "lessons": [
+        "insider",
+        "analyst",
+        "volume",
+        "earnings"
+      ]
+    },
+    {
+      "title": "Fundamentalanalyse in 20 Minuten",
+      "text": "Bilanz, Marge, Verschuldung, Bewertung: welche Kennzahlen zählen, welche ablenken, und wie man ein Unternehmen in kurzer Zeit auf den Punkt bringt.",
+      "lessons": [
+        "earnings",
+        "analyst"
+      ]
+    },
+    {
+      "title": "Short-Strategien in der Praxis",
+      "text": "Leerverkauf, Put und Short-Zertifikat im Vergleich: Auswahl des Instruments, Timing, Leihgebühren, Nachschuss-Risiko und der Umgang mit Short Squeezes.",
+      "lessons": [
+        "short",
+        "put",
+        "lev",
+        "costs"
+      ]
+    },
+    {
+      "title": "Hebel, Optionen und ihre Kosten",
+      "text": "Finanzierungskosten, Spread, Aufgeld und Zeitwertverlust: wann sich ein Hebelprodukt lohnt, wann die Kosten die Idee auffressen und wie Profis Optionen einsetzen.",
+      "lessons": [
+        "lev",
+        "call",
+        "put",
+        "costs"
+      ]
+    },
+    {
+      "title": "Risiko- und Money-Management",
+      "text": "Positionsgröße, Stop-Loss, Streuung, Barreserve und Drawdown-Grenzen: das Regelwerk, mit dem Florian Homm Verluste begrenzt und Gewinne laufen lässt.",
+      "lessons": [
+        "stop",
+        "size",
+        "long"
+      ]
+    },
+    {
+      "title": "Devisen und Krypto als Beimischung",
+      "text": "Zinsdifferenzen, Carry-Trades, Notenbanken und Volatilität: wie man FX- und Krypto-Positionen dosiert, ohne das Depot zu gefährden.",
+      "lessons": [
+        "forex",
+        "crypto"
+      ]
+    },
+    {
+      "title": "Mein eigener Fonds: Strategie, Regeln, Pitch",
+      "text": "Vom Spielgeld-Depot zur dokumentierten Strategie: Anlageregeln formulieren, Equity-Kurve bewerten, Fehler analysieren und das Ergebnis wie vor einem Investor präsentieren.",
+      "lessons": [
+        "fundCreate",
+        "size"
+      ]
+    }
+  ]
+}

@@ -626,6 +626,16 @@ main{animation:pagein .28s ease-out} @keyframes pagein{from{opacity:0;transform:
 .bbbox .kick{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--gold-l)} .bbbox b{display:block;font-size:15px;margin-top:6px} .bbbox p{margin:6px 0 0;font-size:13px;line-height:1.5;color:var(--muted)}
 .bbbox a{display:inline-block;margin-top:10px;font-size:13.5px;font-weight:600;color:var(--gold-p)}
 .hadm{padding:10px 0;border-top:1px solid var(--line);font-size:13px;display:flex;gap:10px;align-items:flex-start} .hadm span{flex:1;min-width:0} .hadm small{display:block;color:var(--muted);font-size:11.5px} .hadm button{font-size:12px;padding:5px 9px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--text)}
+.gl{all:unset;cursor:help;border-bottom:1px dotted var(--gold-l);color:inherit}
+.gl:hover{color:var(--gold-p)}
+.glist{display:flex;flex-direction:column;gap:6px} .glist details{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:0 14px}
+.glist summary{list-style:none;cursor:pointer;padding:12px 0;font-weight:600;font-size:14.5px;display:flex;justify-content:space-between} .glist summary::after{content:'+';color:var(--gold-l)} .glist details[open] summary::after{content:'–'}
+.glist p{margin:0 0 12px;color:var(--muted);font-size:13.5px;line-height:1.5}
+.ws{margin-top:4px;padding:18px;border-radius:18px;background:linear-gradient(160deg,#18233f,#0b1126);border:1px solid var(--line-gold)}
+.ws .kick{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--gold-l)} .ws h3{font-family:var(--serif);font-weight:400;font-size:22px;margin:6px 0 4px}
+.ws .price{font-size:13px;color:var(--gold-p);font-weight:600} .ws p{color:var(--muted);font-size:13.5px;line-height:1.55;margin:10px 0 0}
+.ws .mod{padding:10px 0;border-top:1px solid var(--line);font-size:13.5px} .ws .mod b{display:block} .ws .mod small{color:var(--muted);line-height:1.45}
+.ws .cta{margin-top:14px;width:100%;height:46px}
 </style>
 </head>
 <body>
@@ -823,6 +833,11 @@ main{animation:pagein .28s ease-out} @keyframes pagein{from{opacity:0;transform:
     <div class="sec-h"><h2>Free Homes Academy</h2><a class="link" id="acadLink" href="https://app.free-homes.de/module/fh-academy" target="_blank" rel="noopener" style="font-size:12.5px;text-decoration:none">Zur Academy ↗</a></div>
     <p class="muted" style="margin:0 2px 12px;font-size:13.5px;line-height:1.5">Vertiefendes Wissen in 9 Modulen, von der Architektur der Finanzmärkte bis zum Masterprojekt. Die Einleitungen lesen Sie hier, die Lektionen selbst in der Academy bei Free Homes.</p>
     <div id="academy"></div>
+    <div class="sec-h" style="margin-top:28px"><h2>Praxis-Workshop</h2><span class="muted" style="font-size:12px" id="wsPrice"></span></div>
+    <div id="workshop"></div>
+    <div class="sec-h" style="margin-top:28px"><h2>Glossar</h2><span class="muted" style="font-size:12px" id="glCount"></span></div>
+    <div class="search" style="margin:0 0 10px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="glQ" type="search" autocomplete="off" placeholder="Begriff suchen, z. B. Spread, Knock-out, Delta"></div>
+    <div class="glist" id="glossar"></div>
   </main>
 
   <p class="foot">Simulation mit Spielgeld zu Lernzwecken. Keine Anlageberatung, kein echtes Geld, keine Orders an Börsen.<br>
@@ -1206,6 +1221,13 @@ main{animation:pagein .28s ease-out} @keyframes pagein{from{opacity:0;transform:
 </section>
 
 <!-- Lektion -->
+<section class="sheet" id="glSheet" role="dialog" aria-modal="true">
+  <div class="sheet-in">
+    <div class="grab"></div>
+    <div class="sheet-h"><div><span class="muted" style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:600">Glossar</span><h3 id="glTitle"></h3></div><button class="x" data-closesheet aria-label="Schließen">×</button></div>
+    <div id="glBody"></div>
+  </div>
+</section>
 <section class="sheet" id="lessonSheet" role="dialog" aria-modal="true">
   <div class="sheet-in">
     <div class="grab"></div>
@@ -1250,7 +1272,7 @@ const feeRate = sym => (META[sym]||{}).g==='fx' ? COSTS.feeLevFx : COSTS.feeLev;
 
 const TIPS = {
   welcome:'Willkommen in meiner Investment Arena. Sie haben 100.000 Euro Spielgeld. Hier dürfen Sie die Fehler machen, die im echten Leben ein Vermögen kosten. Tippen Sie auf einen Wert und probieren Sie es aus.',
-  welcomePro:'Sie kennen das Spiel. Hier haben Sie Optionen, Hebel bis zwanzigfach und echte Kurse. Zeigen Sie der Community, wie man auch in fallenden Märkten verdient.',
+  welcomePro:'Sie kennen das Spiel. Hier haben Sie Optionen, Hebel bis zwanzigfach, bei Devisen bis zweihundert, und echte Kurse. Zeigen Sie der Community, wie man auch in fallenden Märkten verdient.',
   long:'Long heißt: Sie setzen auf steigende Kurse. Ihr Risiko ist der Einsatz, Ihre Chance ist nach oben offen. So handeln die meisten Anleger – und genau deshalb lohnt es sich, auch die andere Seite zu verstehen.',
   short:'Short heißt: Sie setzen auf fallende Kurse. Sie verkaufen etwas, das Sie sich geliehen haben, und kaufen es später hoffentlich billiger zurück. Vorsicht: Steigt der Kurs, ist Ihr Verlust theoretisch unbegrenzt.',
   stock:'Direkt investiert: kein Hebel, kein Verfallstag. Klingt langweilig – aber so überlebt man an der Börse. Beim Short leihen Sie sich den Wert und zahlen dafür eine kleine Leihgebühr.',
@@ -1488,8 +1510,8 @@ function openResearch(key){
     <p class="fine" style="margin:0 0 6px">Punkte von 0 bis 100 als Rangfolge, keine Renditeprognose.${x.fundamentals===false?' Ohne Fundamentaldaten bewertet.':''}</p>
     ${Object.keys(parts).length?`<div class="parts">${Object.entries(parts).map(([k,v])=>`<div><span>${PN[k]||k}</span><span>${v} / ${PM[k]||''}</span></div>`).join('')}</div>`:''}
     <div class="kv" style="grid-template-columns:repeat(2,1fr)">${rows.map(([k,v])=>`<div><small>${esc(k)}</small><b class="num">${esc(String(v))}</b></div>`).join('')}</div>
-    <div class="box"><h4>Warum auffällig</h4><p>${esc(x.why)}</p></div>
-    <div class="box act"><h4>Was Sie daraus machen können</h4><p>${esc(x.action)}</p></div>
+    <div class="box"><h4>Warum auffällig</h4><p>${gloss(x.why)}</p></div>
+    <div class="box act"><h4>Was Sie daraus machen können</h4><p>${gloss(x.action)}</p></div>
     ${x.note||x.noteAction?`<div class="box note"><h4>Einordnung der Redaktion${x.noteBy?' · '+esc(x.noteBy):''}</h4><p>${esc(x.note||'')}${x.noteAction?'<br><b>'+esc(x.noteAction)+'</b>':''}</p></div>`:''}
     ${x.related&&x.related.length?`<p class="fine" style="margin-top:12px">Betroffene Titel: ${x.related.map(r=>META[r]?`<button class="chip" data-sym="${esc(r)}" style="margin:2px 4px 2px 0">${esc(META[r].n)}</button>`:esc(r)).join(' ')}</p>`:''}
     ${tradable?`<button class="cta" data-rstrade="${esc(x.sym)}" style="margin-top:16px">Ansehen und handeln →</button>`:'<p class="fine" style="margin-top:16px">Dieser Titel ist in der Arena noch nicht handelbar. Handel für deutsche Nebenwerte und Terminkontrakte folgt mit dem lizenzierten Datenanbieter.</p>'}
@@ -1700,7 +1722,67 @@ function render(){ renderLessons(); renderAcademy(); renderHeader(); renderNews(
 
 /* ---------- coach / voice ---------- */
 let curCoach='welcome';
-function coach(key){ curCoach=key; $('#coachText').textContent=TIPS[key]; }
+function coach(key){ curCoach=key; $('#coachText').innerHTML=gloss(TIPS[key]); }
+
+/* ---------- Glossar ---------- */
+let GL=[], GLX=[];   // Begriffe aus /glossar.json; GLX: Suchmuster, längste zuerst
+async function loadGlossar(){
+  try{ const d=await (await fetch('/glossar.json',{cache:'no-store'})).json(); GL=(d.terms||[]).filter(t=>t.t&&t.slug&&t.d);
+    GLX=GL.filter(t=>t.link!==false).flatMap(t=>[t.t,...(t.alt||[])].map(w=>({w,t}))).sort((a,b)=>b.w.length-a.w.length)
+      .map(x=>({t:x.t, re:new RegExp('(^|[^\\wäöüÄÖÜß-])('+x.w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/\s+/g,'\\s+')+')(?![\\wäöüÄÖÜß-])','i')}));
+  }catch(e){}
+}
+// Text escapen und erklärungsbedürftige Begriffe (je Begriff die erste Fundstelle) mit dem Glossar verknüpfen
+function gloss(text){
+  let h=esc(text||''); if(!GLX.length) return h;
+  const done=new Set(), marks=[];
+  for(const x of GLX){ if(done.has(x.t.slug)) continue; const m=x.re.exec(h); if(!m) continue;
+    const i=m.index+m[1].length, w=m[2];
+    // nicht innerhalb eines schon gesetzten Platzhalters oder eines Tags
+    if(/\u0001\d+\u0002$/.test(h.slice(0,i)) || h.lastIndexOf('<',i)>h.lastIndexOf('>',i)) continue;
+    marks.push(`<button class="gl" data-gl="${esc(x.t.slug)}" type="button">${w}</button>`); h=h.slice(0,i)+'\u0001'+(marks.length-1)+'\u0002'+h.slice(i+w.length); done.add(x.t.slug); }
+  return h.replace(/\u0001(\d+)\u0002/g,(_,n)=>marks[+n]);
+}
+function glUrl(t){ return CFG.glossary ? CFG.glossary.replace('{slug}',encodeURIComponent(t.slug)) : ''; }
+function openGloss(slug){
+  const t=GL.find(x=>x.slug===slug); if(!t) return;
+  const l=t.lesson && LESSONS.find(x=>x[0]===t.lesson);
+  $('#glTitle').textContent=t.t;
+  $('#glBody').innerHTML=`<p style="font-size:15px;line-height:1.6;margin:14px 2px 0">${esc(t.d)}</p>
+    ${t.alt&&t.alt.length?`<p class="muted" style="font-size:12.5px;margin:10px 2px 0">Auch: ${esc(t.alt.join(', '))}</p>`:''}
+    ${l?`<button class="btn2" data-lesson="${esc(l[0])}" style="margin-top:18px;width:100%">Lektion: ${esc(l[1])} ›</button>`:''}
+    ${glUrl(t)?`<a class="link" href="${esc(glUrl(t))}" target="_blank" rel="noopener" style="display:inline-block;margin-top:14px;font-size:13.5px;font-weight:600">Ausführlich im Glossar nachlesen ↗</a>`:''}`;
+  openSheet('#glSheet');
+}
+function renderGlossar(q){
+  const k=(q||'').trim().toLowerCase(), list=GL.filter(t=>!k||t.t.toLowerCase().includes(k)||(t.alt||[]).some(a=>a.toLowerCase().includes(k))||t.d.toLowerCase().includes(k)).sort((a,b)=>a.t.localeCompare(b.t,'de'));
+  $('#glCount').textContent=GL.length?`${GL.length} Begriffe`:''; 
+  $('#glossar').innerHTML=list.length?list.map(t=>`<details><summary>${esc(t.t)}</summary><p>${esc(t.d)}${glUrl(t)?` <a class="link" href="${esc(glUrl(t))}" target="_blank" rel="noopener">Mehr ↗</a>`:''}</p></details>`).join(''):'<p class="muted" style="font-size:13.5px">Kein Begriff gefunden.</p>';
+}
+document.addEventListener('click',e=>{ const g=e.target.closest('[data-gl]'); if(g){ e.preventDefault(); e.stopPropagation(); openGloss(g.dataset.gl); } });
+$('#glQ').addEventListener('input',e=>renderGlossar(e.target.value));
+$('#glBody').addEventListener('click',e=>{ const b=e.target.closest('[data-lesson]'); if(b){ closeTop(); openLesson(b.dataset.lesson); } });
+
+/* ---------- Praxis-Workshop ---------- */
+let WS=null;
+async function loadWorkshop(){ try{ WS=await (await fetch('/workshop.json',{cache:'no-store'})).json(); }catch(e){} }
+const wsUrl = () => (CFG.workshop||(WS&&WS.url)||'');
+function wsBox(k){   // Vertiefung in einer Lektion: passende Module des Workshops
+  if(!WS) return '';
+  const mods=(WS.modules||[]).filter(m=>(m.lessons||[]).includes(k));
+  return `<div class="deep" style="margin-top:14px"><span class="kick">Vertiefung · ${esc(WS.price||'')}</span><h4>${esc(WS.title||'Praxis-Workshop')}</h4>
+    ${mods.length?mods.map(m=>`<div class="it">${esc(m.title)}<small>${esc(m.text||'')}</small></div>`).join(''):`<p class="muted" style="font-size:13.5px;margin:6px 0 0">${esc(WS.intro||'')}</p>`}
+    ${wsUrl()?`<a class="link" href="${esc(wsUrl())}" target="_blank" rel="noopener" style="display:inline-block;margin-top:10px;font-size:13.5px;font-weight:600">Zum Praxis-Workshop (${esc(WS.price||'')}) ↗</a>`:'<p class="muted" style="font-size:12.5px;margin:8px 0 0">Buchung in Kürze über Free Homes.</p>'}</div>`;
+}
+function renderWorkshop(){
+  const el=$('#workshop'); if(!el) return;
+  if(!WS){ el.innerHTML=''; return; }
+  $('#wsPrice').textContent=WS.price||'';
+  el.innerHTML=`<div class="ws"><span class="kick">Vertiefung mit Florian Homm</span><h3>${esc(WS.title||'Praxis-Workshop')}</h3><span class="price">${esc(WS.price||'')} · einmalig</span><p>${gloss(WS.intro||'')}</p>
+    ${(WS.modules||[]).map((m,i)=>`<div class="mod"><b>${i+1}. ${esc(m.title)}</b><small>${esc(m.text||'')}</small></div>`).join('')}
+    ${wsUrl()?`<a class="cta" href="${esc(wsUrl())}" target="_blank" rel="noopener">Workshop buchen · ${esc(WS.price||'')} ↗</a>`:'<p class="muted" style="font-size:12.5px;margin-top:12px">Buchung in Kürze über Free Homes.</p>'}
+    <p class="fine" style="text-align:left;margin-top:12px">Die Arena bleibt kostenlos. Der Workshop vertieft, was Sie hier mit Spielgeld üben.</p></div>`;
+}
 function speak(text, box){
   if(!('speechSynthesis' in window)){ toast('Sprachausgabe wird von diesem Browser nicht unterstützt.'); return; }
   const on = box && box.classList.contains('speaking');
@@ -1820,12 +1902,13 @@ function openLesson(k){
   const i=LESSONS.findIndex(x=>x[0]===k), done=(S.lessons||{})[k], tr=LESSON_TRY[k], deep=(LESSON_DEEP[k]||[]).map(academyLesson).filter(Boolean);
   $('#lsKick').textContent=`Lektion ${i+1} von ${LESSONS.length}${done?' · gehört':''}`; $('#lsTitle').textContent=l[1];
   $('#lsBody').innerHTML=`<div class="ls">
-    <div class="coach mini" style="margin-top:8px"><img alt="Florian Homm" src="/img/florian-homm.jpg"><div style="flex:1;min-width:0"><div class="who">Florian Homm erklärt <span class="wave"><i></i><i></i><i></i><i></i></span></div><p>${esc(TIPS[k]||'')}</p></div><button class="say" data-saykey="${k}" aria-label="Anhören"><svg class="pl" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><svg class="pz" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button></div>
+    <div class="coach mini" style="margin-top:8px"><img alt="Florian Homm" src="/img/florian-homm.jpg"><div style="flex:1;min-width:0"><div class="who">Florian Homm erklärt <span class="wave"><i></i><i></i><i></i><i></i></span></div><p>${gloss(TIPS[k]||'')}</p></div><button class="say" data-saykey="${k}" aria-label="Anhören"><svg class="pl" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><svg class="pz" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button></div>
     ${tr?`<button class="cta" data-try="${esc(tr[1])}" data-trykey="${k}">${esc(tr[0])} →</button>`:''}
     <p class="fine" style="margin-top:8px">Mit Spielgeld, ohne Risiko. Florian begleitet Sie im Handelsfenster.</p>
     <div class="deep"><span class="kick">Vertiefung</span><h4>Free Homes Academy</h4>
       ${deep.map(d=>`<div class="it"><span class="no">${d.no}</span>${esc(d.t)}<small>${esc(d.m)}</small></div>`).join('')}
       <a class="link" href="${esc(CFG.academy||'https://app.free-homes.de/module/fh-academy')}" target="_blank" rel="noopener" style="display:inline-block;margin-top:10px;font-size:13.5px;font-weight:600">Zur Academy bei Free Homes ↗</a></div>
+    ${wsBox(k)}
   </div>`;
   markLesson(k); openSheet('#lessonSheet');
 }
@@ -1834,7 +1917,7 @@ $('#lsBody').addEventListener('click',e=>{
   const sym=b.dataset.try, k=b.dataset.trykey; closeSheets();
   if(sym==='__fund'){ openSheet('#fundNew'); return; }
   if((k==='call'||k==='put')&&!pro()){ api('/api/state',{method:'PATCH',body:{mode:'pro'}}).then(st=>{ setState(st); renderHeader(); openTrade(sym); }).catch(()=>openTrade(sym)); return; }
-  openTrade(sym); ui.tip=k; $('#tip').textContent=TIPS[k]; coach(k);
+  openTrade(sym); ui.tip=k; $('#tip').innerHTML=gloss(TIPS[k]); coach(k);
 });
 function markLesson(k){ if(!ME||(S.lessons||{})[k]) return; api('/api/state',{method:'PATCH',body:{lesson:k}}).then(st=>{ S.lessons=st.lessons; renderLessons(); }).catch(()=>{}); }
 
@@ -2096,11 +2179,11 @@ function updateTrade(tip){
   if(ui.kind==='stock' && ui.dir<0 && !ui.sl) al.push('Leerverkauf ohne Stop-Loss: Steigt der Kurs, wächst Ihr Verlust ohne Obergrenze.');
   if(ui.kind==='lev' && ui.sl && ui.sl>=1/ui.lev) al.push(`Ihr Stop liegt hinter der Knock-out-Schwelle (${Math.round(100/ui.lev)} %). Der Knock-out greift vorher.`);
   if(isC && ui.kind==='lev') al.push('Krypto mit Hebel: Kurssprünge von 10 % an einem Tag sind keine Seltenheit.');
-  $('#alert').hidden=!al.length; $('#alert').innerHTML=al.join('<br>');
+  $('#alert').hidden=!al.length; $('#alert').innerHTML=al.map(gloss).join('<br>');
   const go=$('#go'); go.className='cta '+(ui.dir>0?'long':'short'); go.disabled=ui.amt<100;
   go.textContent = ui.kind==='option' ? `${o.opt==='call'?'Call':'Put'} kaufen · ${eur(o.amt,0)}` : ui.ot==='limit'&&!limitNow() ? `${ui.dir>0?'Kauf-Limit':'Verkaufs-Limit'} setzen · ${eur(o.amt,0)}` : `${ui.dir>0?'Long':'Short'} eröffnen · ${eur(o.amt,0)}`;
   if(ui.kind!=='option') drawRisk();
-  if(tip) ui.tip=tip; $('#tip').textContent=TIPS[ui.tip||'long'];
+  if(tip) ui.tip=tip; $('#tip').innerHTML=gloss(TIPS[ui.tip||'long']);
 }
 $('#sheet').addEventListener('click',e=>{
   const b=e.target.closest('button'); if(!b) return; const d=b.dataset;
@@ -2530,8 +2613,8 @@ document.addEventListener('click',e=>{
   const hr=t.closest('[data-homm]'); if(hr){ openHomm(+hr.dataset.homm); return; }
   if(t.closest('#moreNews')){ ui.allNews=!ui.allNews; renderNews(); if(!ui.allNews) $('#news').scrollIntoView({block:'start',behavior:'smooth'}); return; }
   if(t.closest('#toQuotes')){ const e=$('#market'); window.scrollTo({top:e.getBoundingClientRect().top+window.scrollY-140,behavior:'smooth'}); return; }
-  const rc=t.closest('[data-radar]'); if(rc){ openTrade(rc.dataset.radar); ui.tip=rc.dataset.tip; $('#tip').textContent=TIPS[rc.dataset.tip]; coach(rc.dataset.tip); return; }
-  const ex=t.closest('[data-explain]'); if(ex){ ui.tip=ex.dataset.explain; $('#tip').textContent=TIPS[ui.tip]; speakKey(ui.tip,$('#tipBox')); $('#tipBox').scrollIntoView({behavior:'smooth',block:'center'}); return; }
+  const rc=t.closest('[data-radar]'); if(rc){ openTrade(rc.dataset.radar); ui.tip=rc.dataset.tip; $('#tip').innerHTML=gloss(TIPS[rc.dataset.tip]); coach(rc.dataset.tip); return; }
+  const ex=t.closest('[data-explain]'); if(ex){ ui.tip=ex.dataset.explain; $('#tip').innerHTML=gloss(TIPS[ui.tip]); speakKey(ui.tip,$('#tipBox')); $('#tipBox').scrollIntoView({behavior:'smooth',block:'center'}); return; }
   const ad=t.closest('[data-add]'); if(ad){ addInstrument(ad.dataset.add); return; }
   const r=t.closest('[data-sym]'); if(r){ openTrade(r.dataset.sym); return; }
   const f=t.closest('[data-f]'); if(f){ if(f.dataset.f==='compact'){ ui.allQuotes=false; } else { ui.allQuotes=true; ui.filter=f.dataset.f; } renderMarket(); return; }
@@ -2550,7 +2633,7 @@ document.addEventListener('click',e=>{
     ['markt','depot','fonds','arena','lernen'].forEach(k=>{ const el=$('#tab-'+k); el.hidden=k!==tab; if(k===tab){ el.style.animation='none'; void el.offsetWidth; el.style.animation=''; } });
     const wide=matchMedia('(min-width:1100px)').matches;   // Desktop: Depotkasten bleibt rechts in jedem Bereich
     $('#hero').hidden=!wide&&!(tab==='markt'||tab==='depot'); $('#hero').classList.toggle('tap',tab==='depot'); $('#heroHint').hidden=tab!=='depot';
-    const PT={markt:['Märkte','Aktuelles, Kurse, Smart Money'],depot:['Depot','Positionen, Orders, Verlauf'],fonds:['Entdecken','Anleger kopieren, Großinvestoren, Fonds'],arena:['Arena','Rangliste, private Arenen, Talente'],lernen:['Lernen','15 Lektionen von Florian Homm']}[tab];
+    const PT={markt:['Märkte','Aktuelles, Kurse, Smart Money'],depot:['Depot','Positionen, Orders, Verlauf'],fonds:['Entdecken','Anleger kopieren, Großinvestoren, Fonds'],arena:['Arena','Rangliste, private Arenen, Talente'],lernen:['Lernen','Lektionen, Academy, Workshop, Glossar']}[tab];
     $('#pageT').textContent=PT[0]; $('#pageS').textContent=PT[1]; $('#pageH').style.animation='none'; void $('#pageH').offsetWidth; $('#pageH').style.animation='';
     if(tab==='depot'&&!S.pos.length) coach('empty'); if(tab==='arena'){ coach('arena'); loadLB().then(renderArena); } if(tab==='fonds'){ coach('fundIntro'); loadFunds().then(renderFunds); loadDiscover().then(renderDiscover); }
     window.scrollTo({top:0,behavior:'smooth'}); }
@@ -2684,6 +2767,8 @@ async function enter(){
 async function boot(){
   renderLessons();
   try{ CFG=await api('/api/config'); if(CFG.academy) $('#acadLink').href=CFG.academy; if(CFG.costs) COSTS=CFG.costs; }catch(e){}
+  await Promise.all([loadGlossar(), loadWorkshop()]); renderGlossar(''); renderWorkshop();
+  if(location.hash==='#lernen') setTimeout(()=>{ const t=$('[data-tab="lernen"]'); if(t) t.click(); },50);   // Link von der Startseite
   try{ ME=(await api('/api/me')).user; }catch(e){}
   const pm=location.pathname.match(/^\/a\/([\w-]+)/);
   if(pm){ try{ sessionStorage.setItem('joinSlug',pm[1]); }catch(e){} }

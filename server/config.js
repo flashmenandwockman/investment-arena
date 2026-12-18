@@ -39,6 +39,8 @@ module.exports = {
   researchToken: env('RESEARCH_TOKEN', ''),   // Schlüssel für die tägliche redaktionelle Einordnung (Bearer)
   academyUrl: env('ACADEMY_URL', 'https://app.free-homes.de/module/fh-academy'),   // Vertiefung: Free Homes Academy
   boersenbriefUrl: env('BOERSENBRIEF_URL', 'https://homm-longshort.com/'),
+  glossaryUrl: env('GLOSSARY_URL', ''),      // externes Glossar, z. B. https://app.free-homes.de/glossar#{slug}; {slug} wird je Begriff ersetzt
+  workshopUrl: env('WORKSHOP_URL', ''),      // Buchungsseite des Praxis-Workshops (überschreibt url in public/workshop.json)
   freehomes: {
     issuer: env('FREEHOMES_ISSUER', 'https://keycloak.free-homes.de/realms/freehomes'),
     clientId: env('FREEHOMES_CLIENT_ID', ''),

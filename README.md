@@ -66,6 +66,8 @@ Tests: `npm test`
 | `BOERSENBRIEF_URL` | Standardlink zur Vertiefung an jeder Meldung (Standard: homm-longshort.com) |
 | `NEWS_FEEDS` | RSS-Feeds für „Aktuell“, kommagetrennt (Standard: tagesschau Wirtschaft) |
 | `ACADEMY_URL` | Link zur Free Homes Academy im Bereich Lernen |
+| `GLOSSARY_URL` | Link-Muster zum externen Glossar, `{slug}` wird je Begriff aus `public/glossar.json` ersetzt |
+| `WORKSHOP_URL` | Buchungsseite des Praxis-Workshops (299 €), überschreibt `url` in `public/workshop.json` |
 | `RESEARCH_TOKEN` | Bearer-Schlüssel für die redaktionelle Einordnung der Chancen des Tages |
 | `SMART_FEEDS` | Stimmen im Smart-Money-Radar als „Name|URL“, kommagetrennt (Standard: Fed, EZB, Hussman Funds, MarketWatch) |
 | `SEED_BOTS` | `0` = keine Beispiel-Community (Gründungsmitglieder) anlegen |
@@ -217,6 +219,12 @@ Die Sätze stehen in `server/game.js` (`COSTS`) und werden über `/api/config` a
 ## Startseite (Landingpage)
 
 `/start` ist die öffentliche Startseite (`public/start.html`): Hero mit Live-Kursen und erstem Trade ohne Konto, Ablauf in drei Stufen, Mentoren (Florian Homm, Analystenteam, Redaktion, zwei freie Plätze), Mechanik, Chance des Tages, Rangliste und Preise live aus der API, Lektionen, Vergleich Gast/Konto/Free-Homes-Mitglied, FAQ. Links wie `/?demo=1&sym=BTC/EUR&dir=short` legen ein Demo-Konto an und öffnen direkt das Handelsblatt. Die App selbst bleibt unter `/`.
+
+## Glossar und Praxis-Workshop
+
+`public/glossar.json` enthält rund 60 Fachbegriffe mit Erklärung, Schreibvarianten, Kennung (`slug`) und Verweis auf die passende Lektion. Die App verlinkt in allen Erklärtexten (Tipps, Lektionen, Chancen des Tages, Kostenhinweise) je Begriff die erste Fundstelle; ein Tipp öffnet die Erklärung, die Lektion und mit `GLOSSARY_URL` den Link ins ausführliche Glossar. Im Bereich Lernen gibt es das durchsuchbare Glossar.
+
+`public/workshop.json` beschreibt den Praxis-Workshop mit Florian Homm (299 €) als kostenpflichtige Vertiefung: Karte im Bereich Lernen, je Lektion ein Kasten mit den passenden Modulen (`lessons` je Modul), Hinweis auf der Startseite. Beide Dateien pflegt der Kollege ohne Code-Änderung; Format und Übernahme in ein eigenes Repository beschreibt [`docs/UEBERGABE.md`](docs/UEBERGABE.md).
 
 ## Florians Tonspuren
 

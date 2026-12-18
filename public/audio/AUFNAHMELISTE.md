@@ -7,7 +7,7 @@ Empfehlung: Mono, 44,1 kHz, 96–128 kbit/s, Lautheit etwa −16 LUFS, kurze Sti
 | Datei | Text (Entwurf, Florian darf frei formulieren) |
 |---|---|
 | `welcome.mp3` | Willkommen in meiner Investment Arena. Sie haben 100.000 Euro Spielgeld. Hier dürfen Sie die Fehler machen, die im echten Leben ein Vermögen kosten. Tippen Sie auf einen Wert und probieren Sie es aus. |
-| `welcomePro.mp3` | Sie kennen das Spiel. Hier haben Sie Optionen, Hebel bis zwanzigfach und echte Kurse. Zeigen Sie der Community, wie man auch in fallenden Märkten verdient. |
+| `welcomePro.mp3` | Sie kennen das Spiel. Hier haben Sie Optionen, Hebel bis zwanzigfach, bei Devisen bis zweihundert, und echte Kurse. Zeigen Sie der Community, wie man auch in fallenden Märkten verdient. |
 | `long.mp3` | Long heißt: Sie setzen auf steigende Kurse. Ihr Risiko ist der Einsatz, Ihre Chance ist nach oben offen. So handeln die meisten Anleger – und genau deshalb lohnt es sich, auch die andere Seite zu verstehen. |
 | `short.mp3` | Short heißt: Sie setzen auf fallende Kurse. Sie verkaufen etwas, das Sie sich geliehen haben, und kaufen es später hoffentlich billiger zurück. Vorsicht: Steigt der Kurs, ist Ihr Verlust theoretisch unbegrenzt. |
 | `stock.mp3` | Direkt investiert: kein Hebel, kein Verfallstag. Klingt langweilig – aber so überlebt man an der Börse. Beim Short leihen Sie sich den Wert und zahlen dafür eine kleine Leihgebühr. |

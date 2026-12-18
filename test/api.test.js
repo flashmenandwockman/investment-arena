@@ -548,3 +548,18 @@ test('Kosten: Spread, Finanzierung, Leihgebühr und Options-Aufgeld sind eingere
   }
   assert.ok(game.thetaDay({kind: 'lev'}) === 0 && game.feeDay({kind: 'option'}) === 0);
 });
+
+test('Glossar und Workshop: Dateien gültig, Konfiguration liefert Links', async () => {
+  const c = client();
+  const cfg = await c('/api/config');
+  assert.ok('glossary' in cfg.data && 'workshop' in cfg.data);
+  const gl = await (await fetch(base + '/glossar.json')).json();
+  assert.ok(Array.isArray(gl.terms) && gl.terms.length >= 40);
+  const slugs = new Set();
+  for (const t of gl.terms) { assert.ok(t.t && t.slug && t.d, 'Begriff unvollständig: ' + JSON.stringify(t)); assert.ok(!slugs.has(t.slug), 'doppelter slug ' + t.slug); slugs.add(t.slug); }
+  const ws = await (await fetch(base + '/workshop.json')).json();
+  assert.equal(ws.price, '299 €');
+  assert.ok(ws.modules.length >= 5);
+  const html = fs.readFileSync(path.join(__dirname, '..', 'public', 'index.html'), 'utf8');
+  for (const m of ws.modules) for (const k of m.lessons) assert.ok(html.includes(`['${k}',`), 'unbekannte Lektion ' + k);
+});
