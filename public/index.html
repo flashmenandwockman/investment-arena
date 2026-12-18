@@ -316,7 +316,7 @@ textarea.inp{height:auto;padding:12px 14px;line-height:1.4;resize:vertical}
 .coach.mini{margin-top:20px}
 .fine{line-height:1.55}
 /* Typografie: ausgewogene Überschriften, Silbentrennung im Fließtext, lange Wörter brechen sauber */
-h1,h2,h3,h4,.risktxt,.msg h3,.rc b,.trcm h3{text-wrap:balance}
+h1,h2,h3,h4,.risktxt,.msg h3,.rc b{text-wrap:balance}
 p,small,.hint,.coach p,.msg p,.risksub,.sec-sub,.fine,.tip{text-wrap:pretty;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
 .num,b.num,.num b{hyphens:none;-webkit-hyphens:none}
 .sm-row{padding:14px 0} .sm-row .l{align-items:baseline;gap:16px} .sm-row .l span{flex:none} .sm-row .l b{text-align:right}
@@ -501,22 +501,11 @@ details.more{margin-top:18px} details.more summary{cursor:pointer;color:var(--go
 .optin input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:var(--down)}
 .srcnote{font-size:12px;line-height:1.5;color:var(--muted);margin:10px 2px 0}
 
-/* TRCM-Portfolio */
-.trcm{display:block;width:100%;text-align:left;padding:20px;border-radius:22px;background:linear-gradient(160deg,#18233f,#0b1126);border:1px solid var(--gold);position:relative;overflow:hidden;box-shadow:0 18px 40px -26px rgba(198,164,108,.7)}
-.trcm::after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(224,194,138,.16),transparent 70%);pointer-events:none}
-.trcm .kick{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--gold-l)}
-.trcm h3{font-family:var(--serif);font-weight:400;font-size:24px;margin:8px 0 4px}
-.trcm .team{font-size:13px;color:var(--muted)}
-.trcm .nums{display:flex;align-items:baseline;gap:16px;margin-top:16px}
-.trcm .nums b{font-size:26px} .trcm .nums small{font-size:13px;font-weight:600}
-.trcm .foot2{display:flex;justify-content:space-between;gap:12px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--gold-p);font-weight:600}
-.trcm .foot2 span:first-child{color:var(--muted);font-weight:500}
 .lock{margin-top:20px;padding:20px;border-radius:18px;border:1px dashed var(--line-gold);background:rgba(198,164,108,.06);text-align:center}
 .lock .ic{font-size:26px} .lock b{display:block;font-size:16px;margin:8px 0 6px} .lock p{margin:0;font-size:13.5px;line-height:1.55;color:var(--muted)}
 .tc-h{display:flex;justify-content:space-between;align-items:baseline;margin:28px 2px 6px} .tc-h h4{margin:0;font-family:var(--serif);font-weight:400;font-size:19px} .tc-h small{color:var(--muted);font-size:12px}
 .hrow .sub{grid-column:1/-1;font-size:12px;color:var(--muted);line-height:1.5}
 .hrow .note{grid-column:1/-1;font-size:12.5px;line-height:1.5;color:var(--text);opacity:.85}
-.tedit{grid-column:1/-1;justify-self:start;margin-top:4px;height:34px;padding:0 14px;border-radius:999px;border:1px solid var(--line-gold);color:var(--gold-p);font-size:12.5px;font-weight:600}
 .admin{margin-top:30px;padding:18px;border-radius:20px;border:1px solid rgba(240,177,74,.4);background:rgba(240,177,74,.05)}
 .admin > .kick{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--warn)}
 .admin h4{margin:6px 0 0;font-family:var(--serif);font-weight:400;font-size:19px}
@@ -810,9 +799,6 @@ main{animation:pagein .28s ease-out} @keyframes pagein{from{opacity:0;transform:
 
   <!-- FONDS -->
   <main id="tab-fonds" hidden>
-    <div class="sec-h"><h2>TRCM Portfolio</h2></div>
-    <button class="trcm" id="trcmCard"><span class="kick">Analystenteam von Florian Homm</span><h3>TRCM Portfolio</h3><div class="team">wird geladen …</div></button>
-    <p style="margin:14px 2px 0"><a class="link" href="https://homm-longshort.com/" target="_blank" rel="noopener">Mehr Infos im Homm Long Short Börsenbrief ↗</a></p>
 
     <div class="sec-h"><h2>Anleger kopieren</h2><span class="muted num" style="font-size:12px" id="trCount"></span></div>
     <p class="sec-sub">Folgen Sie erfolgreichen Tradern der Arena automatisch: Ihre offenen Positionen werden anteilig übernommen, jeder neue Trade wird nachgebildet.</p>
@@ -1140,55 +1126,7 @@ main{animation:pagein .28s ease-out} @keyframes pagein{from{opacity:0;transform:
   </div>
 </section>
 
-<!-- TRCM-Portfolio -->
-<section class="sheet" id="trcmSheet" role="dialog" aria-modal="true">
-  <div class="sheet-in">
-    <div class="grab"></div>
-    <div class="sheet-h"><div><span class="muted" style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:600" id="tcTeam">Analystenteam von Florian Homm</span><h3 id="tcName">TRCM Portfolio</h3></div><button class="x" data-closesheet aria-label="Schließen">×</button></div>
-    <div id="tcBody"></div>
-    <div class="admin" id="tcAdmin" hidden>
-      <span class="kick">Admin</span><h4>Titel hinzufügen</h4>
-      <div class="step"><label>Titel suchen</label>
-        <div class="search" style="margin:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <input id="taQ" type="search" autocomplete="off" placeholder="Name oder Kürzel, z. B. Apple, SAP, BTC"><div class="sres" id="taRes" hidden></div></div>
-        <div class="sel" id="taSel" hidden></div></div>
-      <div class="step"><label>Richtung</label><div class="seg c2"><button class="opt long on" data-tdir="1">▲ Long</button><button class="opt short" data-tdir="-1">▼ Short</button></div></div>
-      <div class="step f2"><div><label>Gewichtung in %</label><input class="inp" id="taW" inputmode="decimal" placeholder="z. B. 10"></div><div><label>Einstiegskurs</label><input class="inp" id="taP0" inputmode="decimal" placeholder="leer = aktuell"></div></div>
-      <div class="step"><label>Einstiegsdatum</label><input class="inp" id="taSince" type="date"></div>
-      <div class="step"><label>Notiz für Mitglieder (optional)</label><textarea class="inp" id="taNote" rows="2" maxlength="300" placeholder="Warum ist der Titel im Portfolio?"></textarea></div>
-      <div class="alert" id="taErr" hidden></div>
-      <button class="cta" id="taGo">Titel hinzufügen</button>
-      <h4 style="margin-top:34px">Beschreibung</h4>
-      <div class="step"><label>Name</label><input class="inp" id="tmName" maxlength="60"></div>
-      <div class="step"><label>Team</label><input class="inp" id="tmTeam" maxlength="60"></div>
-      <div class="step"><label>Strategie</label><textarea class="inp" id="tmStrat" rows="3" maxlength="600"></textarea></div>
-      <button class="btn2" id="tmSave" style="margin-top:14px">Beschreibung speichern</button>
-      <h4 style="margin-top:34px">PIN aus dem Börsenbrief</h4>
-      <p class="muted" style="font-size:13px;margin:6px 0 10px" id="tmPinState"></p>
-      <div class="step"><label>Neuer PIN (3 bis 12 Zeichen, wie auf der letzten Seite der aktuellen Ausgabe)</label><input class="inp" id="tmPin" maxlength="12" autocomplete="off" placeholder="z. B. 4821"></div>
-      <button class="btn2" id="tmPinSave" style="margin-top:14px">PIN speichern</button>
-      <h4 style="margin-top:34px">Änderungsprotokoll</h4>
-      <div id="tcLog" style="margin-top:12px"></div>
-    </div>
-  </div>
-</section>
 
-<!-- TRCM-Position bearbeiten (Admin) -->
-<section class="sheet" id="trcmEdit" role="dialog" aria-modal="true">
-  <div class="sheet-in">
-    <div class="grab"></div>
-    <div class="sheet-h"><div><span class="muted" style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:600">Position korrigieren</span><h3 id="teName"></h3></div><button class="x" id="teBack" aria-label="Zurück">×</button></div>
-    <div class="step"><label>Richtung</label><div class="seg c2"><button class="opt long" data-edir="1">▲ Long</button><button class="opt short" data-edir="-1">▼ Short</button></div></div>
-    <div class="step f2"><div><label>Gewichtung in %</label><input class="inp" id="teW" inputmode="decimal"></div><div><label>Einstiegskurs</label><input class="inp" id="teP0" inputmode="decimal"></div></div>
-    <div class="step f2"><div><label>Einstiegsdatum</label><input class="inp" id="teSince" type="date"></div><div id="teP1Box"><label>Ausstiegskurs</label><input class="inp" id="teP1" inputmode="decimal"></div></div>
-    <div class="step"><label>Notiz für Mitglieder</label><textarea class="inp" id="teNote" rows="2" maxlength="300"></textarea></div>
-    <div class="alert" id="teErr" hidden></div>
-    <button class="cta" id="teSave">Änderungen speichern</button>
-    <button class="btn2" id="teClose" style="margin-top:14px">Titel verkaufen (zum aktuellen Kurs schließen)</button>
-    <button class="btn2 danger" id="teDel" style="margin-top:12px">Eintrag löschen (Fehleingabe)</button>
-    <p class="fine">Verkaufen schließt die Position und zeigt sie unter „Verkaufte Titel“. Löschen entfernt den Eintrag vollständig. Jede Änderung steht im Protokoll.</p>
-  </div>
-</section>
 
 <!-- Postings von Florian Homm aus Free Homes -->
 <section class="sheet" id="hommSheet" role="dialog" aria-modal="true">
@@ -1304,7 +1242,11 @@ const META = {
   'XRP/EUR':{n:'XRP',t:'Krypto',g:'crypto',s:'XRP'}, 'ADA/EUR':{n:'Cardano',t:'Krypto',g:'crypto',s:'ADA'}, 'DOGE/EUR':{n:'Dogecoin',t:'Krypto',g:'crypto',s:'DOGE'}
 };
 const FILTERS = [['compact','‹ Übersicht'],['all','Alle'],['watch','★ Watchlist'],['us','USA'],['de','Deutschland'],['cmd','Rohstoffe'],['etf','ETFs'],['fx','Devisen'],['crypto','Krypto'],['idx','Indizes']];
-const START = 100000, FEE_LEV = 0.0002, FEE_SHORT = 0.0001;
+const START = 100000;
+// Kostensätze kommen vom Server (/api/config → costs); hier nur der Startwert, bis die Konfiguration geladen ist
+let COSTS = {feeLev: 0.0002, feeLevFx: 0.00005, feeShort: 0.0001, spread: {stock: 0.0005, crypto: 0.001, fx: 0.0001, option: 0.03}};
+const spreadOf = (sym, kind) => { const g=(META[sym]||{}).g; return kind==='option' ? COSTS.spread.option : g==='fx' ? COSTS.spread.fx : g==='crypto' ? COSTS.spread.crypto : COSTS.spread.stock; };
+const feeRate = sym => (META[sym]||{}).g==='fx' ? COSTS.feeLevFx : COSTS.feeLev;
 
 const TIPS = {
   welcome:'Willkommen in meiner Investment Arena. Sie haben 100.000 Euro Spielgeld. Hier dürfen Sie die Fehler machen, die im echten Leben ein Vermögen kosten. Tippen Sie auf einen Wert und probieren Sie es aus.',
@@ -1318,6 +1260,7 @@ const TIPS = {
   put:'Ein Put ist das Recht, zu einem festen Preis zu verkaufen. Er gewinnt, wenn der Kurs fällt. Profis nutzen Puts vor allem als Versicherung für ihr Depot. Ihr maximaler Verlust ist die gezahlte Prämie.',
   otm:'Je weiter aus dem Geld, desto billiger die Option – und desto unwahrscheinlicher, dass sie sich lohnt. Billig ist nicht dasselbe wie günstig.',
   size:'Setzen Sie nie mehr als fünf bis zehn Prozent Ihres Depots auf eine einzige Idee. Viele, die pleitegegangen sind, lagen gar nicht falsch. Sie waren nur zu groß positioniert.',
+  costs:'Jedes Produkt hat einen Preis, auch wenn er nirgends als Rechnung auftaucht. Erstens der Spread: Sie kaufen immer etwas teurer und verkaufen etwas billiger als der Mittelkurs. Zweitens die Finanzierung: Ein Hebelprodukt kostet jeden Tag Zinsen auf die gesamte Positionsgröße, in der Arena rund sieben Prozent im Jahr. Wer mit Hebel zehn ein halbes Jahr wartet, hat ein Drittel seines Einsatzes allein an Kosten verloren. Drittens der Zeitwert: Eine Option verliert jeden Tag an Wert, auch wenn der Kurs stillsteht, und das Aufgeld des Emittenten ist sofort weg. In der Arena sehen Sie all das vor jedem Klick. Im echten Leben versteckt es sich im Kleingedruckten. Hebel und Optionen sind Werkzeuge für kurze, klare Ideen, nicht zum Liegenlassen.',
   forex:'Devisen sind der größte Markt der Welt: Jeden Tag werden Billionen gehandelt, rund um die Uhr. Die Kurse bewegen sich oft nur um Zehntelprozent, deshalb gibt es hier Hebel von dreißig bis zweihundert. Bei Hebel zweihundert reicht ein halbes Prozent gegen Sie, und der Einsatz ist weg. Profis handeln Devisen mit kleinen Positionen, engem Stop und einer klaren Meinung zu Zinsen und Notenbanken. Für Privatanleger in der EU sind dreißig erlaubt, mehr bekommen nur Profis. Üben Sie hier, was Sie dort nie ohne Plan tun sollten.',
   stop:'Ein Stop-Loss ist Ihre Notbremse. Legen Sie fest, wie viel Sie verlieren wollen, bevor Sie kaufen – nicht danach, wenn die Gefühle mitreden.',
   live:'Ihre Position läuft jetzt mit dem echten Markt. Alle in der Arena sehen dieselben Kurse. Schauen Sie morgen wieder rein – und bei Optionen denken Sie daran: Die Zeit frisst jeden Tag ein Stück vom Wert.',
@@ -1341,7 +1284,7 @@ const TIPS = {
   arena:'Hier treten Sie gegen die Community an. Wichtig: Gewinnen kann man long wie short. Der Markt muss nicht steigen, damit Sie vorne liegen.',
   profile:'Schauen Sie ruhig, was die Besten halten. Aber kopieren Sie nie blind. Verstehen Sie zuerst, warum jemand eine Position hat.'
 };
-const LESSONS = [['long','Long: auf steigende Kurse setzen'],['short','Short: auf fallende Kurse setzen'],['lev','Hebel: Turbo oder Messer?'],['call','Call-Option: das Recht zu kaufen'],['put','Put-Option: die Versicherung'],['stop','Stop-Loss: die Notbremse'],['size','Positionsgröße: der unterschätzte Hebel'],['crypto','Krypto: 24 Stunden, 7 Tage'],['insider','Insider-Trades richtig lesen'],['analyst','Analysten-Konsens: Warum Einigkeit gefährlich ist'],['earnings','Quartalszahlen: der Moment der Wahrheit'],['volume','Ungewöhnliches Volumen erkennen'],['forex','Devisen: der größte Markt der Welt, Hebel bis 200×'],['fundCreate','Eigenen Fonds bauen: Streuung und Gewichtung']];
+const LESSONS = [['long','Long: auf steigende Kurse setzen'],['short','Short: auf fallende Kurse setzen'],['lev','Hebel: Turbo oder Messer?'],['call','Call-Option: das Recht zu kaufen'],['put','Put-Option: die Versicherung'],['stop','Stop-Loss: die Notbremse'],['size','Positionsgröße: der unterschätzte Hebel'],['crypto','Krypto: 24 Stunden, 7 Tage'],['insider','Insider-Trades richtig lesen'],['analyst','Analysten-Konsens: Warum Einigkeit gefährlich ist'],['earnings','Quartalszahlen: der Moment der Wahrheit'],['volume','Ungewöhnliches Volumen erkennen'],['forex','Devisen: der größte Markt der Welt, Hebel bis 200×'],['costs','Kosten: Spread, Finanzierung, Zeitwert'],['fundCreate','Eigenen Fonds bauen: Streuung und Gewichtung']];
 
 // Free Homes Academy: 9 Module mit den Lektions-Einleitungen („Was Sie in dieser Lektion erwartet“)
 const ACADEMY = [
@@ -1356,8 +1299,8 @@ const ACADEMY = [
  ['Masterprojekt',[['9.1','Analyseauftrag','Ein vollständiger Analyseauftrag, wie in professionellen Investmenthäusern üblich, mit einem realen Investmentcase.'],['9.2','These formulieren','Erkenntnisse zu einer klaren Investmentthese verdichten: Long oder Short, mit Treibern und Risikofaktoren.'],['9.3','Portfolioentscheidung','Positionsgröße, Risiko, Absicherung und Rolle im Gesamtportfolio.'],['9.4','Finales Reporting','Ergebnisse in einem strukturierten Report aufbereiten, präsentieren und das Programm mit einem Zertifikat abschließen.']]],
 ];
 // Vertiefung je Arena-Lektion: passende Academy-Lektionen, und was man direkt in der Arena üben kann
-const LESSON_DEEP = {forex:['1.2','3.2','3.1'], long:['2.1','2.5','8.2'], short:['3.6','7.1','7.3'], lev:['2.4','6.3'], call:['2.4','6.4'], put:['6.4','2.4'], stop:['6.3','7.3'], size:['6.3','8.3'], crypto:['1.2','2.3'], insider:['5.5','5.4'], analyst:['6.1','6.2'], earnings:['5.2','5.4'], volume:['3.2','1.1'], fundCreate:['8.1','8.3','8.4']};
-const LESSON_TRY = {forex:['Devisen handeln: EUR/USD','EURUSD=X'], long:['Jetzt long gehen: Apple','AAPL'], short:['Jetzt einen Short probieren: Tesla','TSLA'], lev:['Hebel ausprobieren: NVIDIA','NVDA'], call:['Call im Profi-Modus: SAP','SAP.DE'], put:['Put im Profi-Modus: DAX','^GDAXI'], stop:['Mit Stop-Loss handeln: Microsoft','MSFT'], size:['Positionsgröße wählen: Amazon','AMZN'], crypto:['Krypto handeln: Bitcoin','BTC/EUR'], insider:['Insider-Daten ansehen: NVIDIA','NVDA'], analyst:['Analysten-Konsens ansehen: Apple','AAPL'], earnings:['Quartalstermin ansehen: Microsoft','MSFT'], volume:['Volumen ansehen: Tesla','TSLA'], fundCreate:['Eigenen Fonds gründen','__fund']};
+const LESSON_DEEP = {costs:['2.4','6.3','8.1'], forex:['1.2','3.2','3.1'], long:['2.1','2.5','8.2'], short:['3.6','7.1','7.3'], lev:['2.4','6.3'], call:['2.4','6.4'], put:['6.4','2.4'], stop:['6.3','7.3'], size:['6.3','8.3'], crypto:['1.2','2.3'], insider:['5.5','5.4'], analyst:['6.1','6.2'], earnings:['5.2','5.4'], volume:['3.2','1.1'], fundCreate:['8.1','8.3','8.4']};
+const LESSON_TRY = {costs:['Kosten im Handelsblatt ansehen: NVIDIA mit Hebel','NVDA'], forex:['Devisen handeln: EUR/USD','EURUSD=X'], long:['Jetzt long gehen: Apple','AAPL'], short:['Jetzt einen Short probieren: Tesla','TSLA'], lev:['Hebel ausprobieren: NVIDIA','NVDA'], call:['Call im Profi-Modus: SAP','SAP.DE'], put:['Put im Profi-Modus: DAX','^GDAXI'], stop:['Mit Stop-Loss handeln: Microsoft','MSFT'], size:['Positionsgröße wählen: Amazon','AMZN'], crypto:['Krypto handeln: Bitcoin','BTC/EUR'], insider:['Insider-Daten ansehen: NVIDIA','NVDA'], analyst:['Analysten-Konsens ansehen: Apple','AAPL'], earnings:['Quartalstermin ansehen: Microsoft','MSFT'], volume:['Volumen ansehen: Tesla','TSLA'], fundCreate:['Eigenen Fonds gründen','__fund']};
 const BADGES = [['first','🥇 Erster Trade'],['short','📉 Erster Short'],['stop','🎯 Stop-Loss gesetzt'],['lev','⚡ Hebel probiert'],['opt','🧩 Option gekauft'],['crypto','🪙 Krypto gehandelt'],['profit','💰 Gewinn realisiert'],['streak','🔥 5 Tage aktiv'],['fund','💼 In Fonds investiert'],['manager','👔 Fondsmanager']];
 
 /* ---------- Zustand (kommt vom Server) ---------- */
@@ -1390,7 +1333,7 @@ const cls = v => v>0.00005?'up':v<-0.00005?'down':'muted';
 const pro = () => S.mode==='pro';
 const DAY=864e5, today = () => new Date().toISOString().slice(0,10);
 const daysHeld = p => Math.max(0,(Date.now()-p.openedTs)/DAY);
-const feesOf = p => p.kind==='lev' ? p.stake*p.lev*FEE_LEV*daysHeld(p) : (p.kind==='stock'&&p.dir<0 ? p.stake*FEE_SHORT*daysHeld(p) : 0);
+const feesOf = p => p.fees!=null ? p.fees : p.kind==='lev' ? p.stake*p.lev*feeRate(p.sym)*daysHeld(p) : (p.kind==='stock'&&p.dir<0 ? p.stake*COSTS.feeShort*daysHeld(p) : 0);
 const daysLeft = p => Math.max(0,(p.expiryTs-Date.now())/DAY);
 const dstr = ts => new Date(ts).toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit'})+' '+new Date(ts).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
 
@@ -1724,7 +1667,7 @@ function renderPositions(){
   $('#positions').innerHTML = !own.length ? `<div class="empty">Noch keine Positionen.<br>Wählen Sie unter „Märkte“ einen Wert oder kopieren Sie unter „Entdecken“ einen Anleger.</div>` : own.map(p=>{
     const v=val(p), pl=v-p.stake, warn=p.kind==='lev' && v<p.stake*.25, fund=p.kind==='fund', q=Q[p.sym]||{price:p.price,cur:p.cur,vol:.3};
     const T=p.expiryTs?Math.max(0,(p.expiryTs-Date.now())/DAY):0;
-    const extra = fund ? `Anteilswert ${nf(p.price||p.entry,2)} · Einstieg ${nf(p.entry,2)}` : p.kind==='option' ? `Verfall in ${Math.ceil(T)} Tagen${pro()&&T>0&&q.price?` · Δ ${delta(q.price,p.strike,T/365,q.vol,p.opt).toFixed(2)}`:''}` : p.kind==='lev' ? `Knock-out bei ${fmt(p.ko,q.cur)}${pro()?` · Gebühren ${eur(p.fees||0)}`:''}` : (p.dir<0?'Leerverkauf':'Direktanlage');
+    const extra = fund ? `Anteilswert ${nf(p.price||p.entry,2)} · Einstieg ${nf(p.entry,2)}` : p.kind==='option' ? `Verfall in ${Math.ceil(T)} Tagen · Zeitwert −${eur(p.thetaDay||0)}/Tag${pro()&&T>0&&q.price?` · Δ ${delta(q.price,p.strike,T/365,q.vol,p.opt).toFixed(2)}`:''}` : p.kind==='lev' ? `Knock-out bei ${fmt(p.ko,q.cur)} · Kosten bisher ${eur((p.spread||0)+(p.fees||0))} (${eur(p.feeDay||0)}/Tag)` : p.dir<0 ? `Leerverkauf · Leihgebühr bisher ${eur(p.fees||0)}` : `Direktanlage${p.spread?` · Spread ${eur(p.spread)}`:''}`;
     const right = fund ? `<div><small>Anteile</small><b>${nf(p.units,2)}</b></div>` : `<div><small>${p.kind==='option'?'Basiswert':'Einstieg → jetzt'}</small><b>${p.kind==='option'?fmt(q.price,q.cur):`${fmt(p.entry,q.cur)} → ${fmt(q.price,q.cur)}`}</b></div>`;
     return `<div class="pos ${warn?'warn':''}">
       <div class="pos-h"><div>${fund?`<span class="tag kind">${p.fundKind==='guru'?'GROSSINVESTOR':'FONDS'}</span>`:`<span class="tag ${p.dir>0?'long':'short'}">${p.dir>0?'LONG':'SHORT'}</span><span class="tag kind">${esc(p.label)}</span>`}<div style="margin-top:10px;font-weight:600;font-size:15px">${esc(p.name)}</div><small class="muted">${extra}${p.sl?` · Stop −${nf(p.sl*100,p.sl*100%1?1:0)} %`:''}${p.tp?` · Ziel +${nf(p.tp*100,p.tp*100%1?1:0)} %`:''}</small></div>
@@ -1753,7 +1696,7 @@ function renderLessons(){
   const done=S.lessons||{}, n=LESSONS.filter(([k])=>done[k]).length;
   $('#lProg').hidden=!ME; $('#lProg').innerHTML=`<b>${n===LESSONS.length?'Alle Lektionen gehört. Stark!':`${n} von ${LESSONS.length} Lektionen gehört`}</b><div class="lvl"><i style="width:${n/LESSONS.length*100}%"></i></div><small>Tippen Sie auf eine Lektion, Florian erklärt sie in etwa 30 Sekunden.</small>`;
   $('#lessons').innerHTML = LESSONS.map(([k,l],i)=>`<button class="row lesson ${done[k]?'done':''}" style="grid-template-columns:42px 1fr auto" data-lesson="${k}"><span class="logo">${done[k]?'✓':i+1}</span><span class="n"><b>${l}</b><small>Florian erklärt · ca. 30 Sek. · mit Übung und Vertiefung</small></span><span class="say" style="width:40px;height:40px"><svg class="pl" viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M8 5v14l11-7z"/></svg><svg class="pz" viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></span></button>`).join(''); }
-function render(){ renderLessons(); renderAcademy(); renderHeader(); renderNews(); renderResearch(); radarCards(); renderMarket(); renderPositions(); renderArena(); renderFunds(); renderTrcm(); renderDiscover(); }
+function render(){ renderLessons(); renderAcademy(); renderHeader(); renderNews(); renderResearch(); radarCards(); renderMarket(); renderPositions(); renderArena(); renderFunds(); renderDiscover(); }
 
 /* ---------- coach / voice ---------- */
 let curCoach='welcome';
@@ -2075,12 +2018,15 @@ function quote(){
   const q=Q[ui.sym], P=entryPx(), amt=ui.amt, o={amt,cur:q.cur};
   if(ui.kind==='option'){
     o.opt=ui.dir>0?'call':'put'; o.strike=roundK(ui.dir>0?P*(1+ui.mny):P*(1-ui.mny)); o.T=ui.tenor/252;
-    o.prem=bs(P,o.strike,o.T,q.vol,o.opt); o.units=amt/toEur(o.prem,q.cur); o.be=o.opt==='call'?o.strike+o.prem:o.strike-o.prem;
+    const fair=bs(P,o.strike,o.T,q.vol,o.opt); o.prem=fair*(1+COSTS.spread.option); o.units=amt/toEur(o.prem,q.cur); o.be=o.opt==='call'?o.strike+o.prem:o.strike-o.prem;
+    o.spread=amt-o.units*toEur(fair,q.cur);   // Aufgeld des Emittenten, sofort Kosten
+    o.theta=Math.max(0,o.units*toEur(fair-bs(P,o.strike,Math.max(0,o.T-1/365),q.vol,o.opt),q.cur));   // Zeitwertverlust je Tag
     o.delta=delta(P,o.strike,o.T,q.vol,o.opt); o.maxLoss=amt;
     o.up=o.units*toEur(bs(P*1.1,o.strike,o.T,q.vol,o.opt),q.cur)-amt; o.dn=o.units*toEur(bs(P*.9,o.strike,o.T,q.vol,o.opt),q.cur)-amt;
   } else {
-    const lev=ui.kind==='lev'?ui.lev:1; o.units=amt*lev/toEur(P,q.cur); o.exposure=amt*lev;
-    o.ko=ui.kind==='lev'?P*(1-ui.dir/lev):null;
+    const lev=ui.kind==='lev'?ui.lev:1, sp=spreadOf(ui.sym,ui.kind); o.entry=P*(1+ui.dir*sp); o.units=amt*lev/toEur(o.entry,q.cur); o.exposure=amt*lev;
+    o.spread=amt*lev*sp; o.feeDay=ui.kind==='lev'?amt*lev*feeRate(ui.sym):(ui.dir<0?amt*COSTS.feeShort:0); o.feeYear=ui.kind==='lev'?feeRate(ui.sym)*365:(ui.dir<0?COSTS.feeShort*365:0);
+    o.ko=ui.kind==='lev'?o.entry*(1-ui.dir/lev):null;
     o.up=Math.max(ui.dir*o.exposure*.1,-amt); o.dn=Math.max(-ui.dir*o.exposure*.1,-amt);
     o.maxLoss=(ui.kind==='stock'&&ui.dir<0)?Infinity:amt;
   }
@@ -2122,12 +2068,17 @@ function updateTrade(tip){
   const o=quote(), rows=[['Einsatz',eur(o.amt)]];
   if(ui.kind==='option'){
     rows.push([`${o.opt==='call'?'Call':'Put'} · Basis ${fmt(o.strike,o.cur)}`,`Prämie ${fmt(o.prem,o.cur)}`]);
+    rows.push([`Aufgeld (${Math.round(COSTS.spread.option*100)} % auf die faire Prämie)`,`<span class="down">−${eur(o.spread)}</span>`]);
+    rows.push(['Zeitwertverlust pro Tag',`<span class="down">−${eur(o.theta)}</span>`]);
     rows.push(['Gewinnschwelle bei Fälligkeit',fmt(o.be,o.cur)]);
     if(pro()) rows.push(['Delta · implizite Vol.',`${o.delta.toFixed(2)} · ${Math.round(q.vol*100)} %`]);
   } else {
     rows.push(['Positionsgröße am Markt',eur(o.exposure)]);
+    rows.push([`Einstieg inkl. Spread (${nf(spreadOf(ui.sym,ui.kind)*100,2)} %)`,`${fmt(o.entry,o.cur)} · <span class="down">−${eur(o.spread)}</span>`]);
     if(o.ko) rows.push(['Knock-out-Schwelle',`${fmt(o.ko,o.cur)} (${pct(o.ko/q.price-1,1)})`]);
-    if(pro() && ui.kind==='lev') rows.push(['Finanzierung pro Tag',eur(o.exposure*FEE_LEV)]);
+    if(ui.kind==='lev') rows.push([`Finanzierung pro Tag (≈ ${nf(o.feeYear*100,1)} % p. a.)`,`<span class="down">−${eur(o.feeDay)}</span>`]);
+    if(ui.kind==='stock' && ui.dir<0) rows.push([`Leihgebühr pro Tag (≈ ${nf(o.feeYear*100,1)} % p. a.)`,`<span class="down">−${eur(o.feeDay)}</span>`]);
+    if(o.feeDay) rows.push(['Kosten bei 30 Tagen Haltedauer',`<span class="down">−${eur(o.spread+o.feeDay*30)}</span>`]);
     if(ui.ot==='limit' && !limitNow()) rows.splice(1,0,['Limit-Kurs',`<span style="color:var(--gold-p)">${fmt(ui.limit,q.cur)}</span>`],['Gültig bis',dshort2(Date.now()+ui.lv*DAY)]);
     if(ui.sl) rows.push(['Stop-Kurs',`<span class="down">${fmt(entryPx()*(1-ui.dir*ui.sl),q.cur)}</span>`]);
     if(ui.tp) rows.push(['Zielkurs',`<span class="up">${fmt(entryPx()*(1+ui.dir*ui.tp),q.cur)}</span>`]);
@@ -2139,6 +2090,9 @@ function updateTrade(tip){
   const al=[];
   if(share>.25) al.push('Mehr als ein Viertel Ihres Depots auf eine Idee. Ein Fehlschlag kostet Sie hier sehr viel.');
   if(ui.kind==='lev' && ui.lev>=5) al.push(`Bei Hebel ${ui.lev}× reicht eine Bewegung von ${Math.round(100/ui.lev)} % gegen Sie, und der Einsatz ist weg.`);
+  if(ui.kind==='lev') al.push(`Hebelprodukte kosten Geld, auch wenn der Kurs stillsteht: ${eur(o.feeDay)} Finanzierung pro Tag auf ${eur(o.exposure,0)} Positionsgröße, dazu ${eur(o.spread)} Spread beim Einstieg. Je länger Sie halten, desto mehr muss der Kurs für Sie laufen.`);
+  if(ui.kind==='option') al.push(`Die Zeit arbeitet gegen Sie: Ohne Kursbewegung verliert die Option etwa ${eur(o.theta)} pro Tag an Zeitwert. Das Aufgeld von ${eur(o.spread)} ist sofort weg. Mehr als die Prämie können Sie nicht verlieren.`);
+  if(ui.kind==='stock' && ui.dir<0) al.push(`Leerverkauf kostet Leihgebühr: ${eur(o.feeDay)} pro Tag. Dividenden des Basiswerts müssten Sie zusätzlich erstatten.`);
   if(ui.kind==='stock' && ui.dir<0 && !ui.sl) al.push('Leerverkauf ohne Stop-Loss: Steigt der Kurs, wächst Ihr Verlust ohne Obergrenze.');
   if(ui.kind==='lev' && ui.sl && ui.sl>=1/ui.lev) al.push(`Ihr Stop liegt hinter der Knock-out-Schwelle (${Math.round(100/ui.lev)} %). Der Knock-out greift vorher.`);
   if(isC && ui.kind==='lev') al.push('Krypto mit Hebel: Kurssprünge von 10 % an einem Tag sind keine Seltenheit.');
@@ -2483,99 +2437,10 @@ $('#trSort').addEventListener('click',e=>{ const b=e.target.closest('[data-trs]'
 $('#trMore').onclick=()=>{ trAll=true; renderDiscover(); };
 $('#pfCopy').onclick=e=>openCopy(+e.currentTarget.dataset.id);
 
-/* ---------- TRCM-Portfolio ---------- */
-let TC = null, TA = {sym:null, dir:1}, TE = null;
-async function loadTrcm(){ try{ TC=await api('/api/trcm'); }catch(e){} }
+/* ---------- Hilfsfunktionen Datum/Preis ---------- */
 const dshort2 = ts => new Date(ts).toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric'});
 const isoDate = ts => new Date(ts - new Date(ts).getTimezoneOffset()*6e4).toISOString().slice(0,10);
 const px = (v,cur) => v==null ? '–' : fmt(v,cur);
-function renderTrcm(){
-  if(!TC) return;
-  $('#trcmCard').innerHTML=`<span class="kick">${esc(TC.team)}</span><h3>${esc(TC.name)}</h3><div class="team">Long und short, aktiv gemanagt</div>
-    <div class="nums num"><b class="${cls(TC.perf)}">${pct(TC.perf,1)}</b><small class="${cls(TC.day)}">heute ${pct(TC.day,1)}</small></div>
-    <div class="foot2"><span>${TC.count} Titel${TC.member?'':' · 🔒 mit PIN aus dem Börsenbrief'}</span><span>${TC.member?'Titel ansehen →':'Freischalten →'}</span></div>`;
-}
-function holdingRow(h, closed){
-  return `<div class="hrow"><span><span class="tag ${h.dir>0?'long':'short'}">${h.dir>0?'LONG':'SHORT'}</span> <b>${esc(h.name)}</b></span>
-    <b class="num ${h.perf==null?'muted':cls(h.perf)}">${h.perf==null?'–':pct(h.perf,1)}</b>
-    ${closed?'':`<span class="w"><i style="width:${Math.min(h.share*100,100)}%"></i></span>`}
-    <span class="sub num">${closed?`Verkauft ${dshort2(h.closedAt)} zu ${px(h.price,h.cur)} · Einstieg ${px(h.p0,h.cur)}`:`${nf(h.share*100,1)} % Gewicht · Einstieg ${px(h.p0,h.cur)} am ${dshort2(h.since)} · jetzt ${px(h.price,h.cur)}`}</span>
-    ${h.note?`<span class="note">${esc(h.note)}</span>`:''}
-    ${TC.admin?`<button class="tedit" data-tedit="${h.id}">Bearbeiten</button>`:''}</div>`;
-}
-function renderTrcmSheet(){
-  $('#tcName').textContent=TC.name; $('#tcTeam').textContent=TC.team;
-  let h=`<div class="valbtn" style="margin-top:12px;cursor:default"><span><small>Wertentwicklung der aktuellen Titel</small><b class="num ${cls(TC.perf)}">${pct(TC.perf,1)}</b></span><span class="num" style="text-align:right"><b class="${cls(TC.day)}" style="font-family:var(--sans);font-size:17px">${pct(TC.day,1)}</b><br><small class="muted">heute</small></span></div>
-    <p style="font-size:14px;line-height:1.55;margin:20px 2px 8px">${esc(TC.strategy)}</p>
-    <p class="muted" style="font-size:12.5px;line-height:1.5;margin:0 2px">${esc(TC.team)} · ${TC.count} Titel</p>
-    <p style="margin:14px 2px 0"><a class="link" href="https://homm-longshort.com/" target="_blank" rel="noopener">Mehr Infos im Homm Long Short Börsenbrief ↗</a></p>`;
-  if(!TC.member){
-    h+=`<div class="lock"><div class="ic">🔒</div><b>Die Titel sehen Abonnenten des Börsenbriefs und Free-Homes-Mitglieder</b><p>Welche Aktien das Analystenteam hält, mit Einstiegskurs, Gewichtung und Begründung, schalten Sie mit dem PIN frei. Er steht auf der <strong style="display:inline;color:var(--text)">letzten Seite des aktuellen Homm Long Short Börsenbriefs</strong> und wechselt mit jeder Ausgabe.</p>
-      ${TC.pin?`<form id="tcPinForm" style="margin-top:16px"><label style="display:block;font-size:12px;color:var(--muted);margin-bottom:6px">PIN aus dem Börsenbrief</label><div style="display:grid;grid-template-columns:1fr auto;gap:8px"><input class="inp" id="tcPin" inputmode="text" autocomplete="one-time-code" maxlength="12" placeholder="z. B. 4821" style="min-width:0;height:48px;letter-spacing:.2em;font-weight:600;text-align:center"><button class="cta" type="submit" id="tcPinGo" style="height:48px;padding:0 18px;margin:0">Freischalten</button></div><div class="err" id="tcPinErr" hidden style="margin-top:8px;color:var(--down);font-size:13px"></div></form>`:''}
-      <p style="margin-top:14px"><a class="link" href="${esc(CFG.boersenbrief||'https://homm-longshort.com/')}" target="_blank" rel="noopener">Noch kein Abonnent? Zum Börsenbrief ↗</a></p>
-      ${CFG.freehomes?'<button class="btn2" id="tcFh" style="margin-top:12px">Oder mit Free Homes anmelden</button>':''}</div>`;
-  } else {
-    const tw=TC.holdings.reduce((a,x)=>a+x.w,0);
-    h+=`<div class="tc-h"><h4>Aktuelle Titel</h4><small class="num">${TC.admin?`Investiert ${nf(tw,1)} %`:''}</small></div>`
-      + (TC.holdings.length?TC.holdings.map(x=>holdingRow(x,false)).join(''):'<div class="empty" style="margin-top:10px">Noch keine Titel im Portfolio.</div>')
-      + (TC.holdings.length&&TC.cash>0.0005?`<div class="hrow"><span><b>Barreserve</b></span><b class="num">${nf(TC.cash*100,1)} %</b><span class="w"><i style="width:${TC.cash*100}%"></i></span></div>`:'');
-    if(TC.closed.length) h+=`<div class="tc-h"><h4>Verkaufte Titel</h4></div>`+TC.closed.map(x=>holdingRow(x,true)).join('');
-    h+=`<p class="fine" style="text-align:left;margin-top:16px">Wertentwicklung je Titel seit Einstieg, Portfolio gewichtet. Das TRCM Portfolio dient der Information, keine Anlageberatung.</p>`;
-  }
-  $('#tcBody').innerHTML=h;
-  $('#tcAdmin').hidden=!TC.admin;
-  if(TC.admin){
-    $('#tmName').value=TC.name; $('#tmTeam').value=TC.team; $('#tmStrat').value=TC.strategy;
-    $('#tmPinState').textContent=TC.pin?'Ein PIN ist hinterlegt. Ein neuer PIN hebt alle bisherigen Freischaltungen auf.':'Noch kein PIN hinterlegt: Nichtmitglieder sehen die Titel nicht.';
-    $('#tcLog').innerHTML=(TC.log||[]).map(l=>`<div class="logrow"><b>${esc(l.action)}</b> · ${esc(l.detail)}<small>${dstr(l.ts)} · ${esc(l.user||'')}</small></div>`).join('')||'<p class="muted" style="font-size:13px">Noch keine Änderungen.</p>';
-    if(!$('#taSince').value) $('#taSince').value=today();
-  }
-}
-async function openTrcm(){ await loadTrcm(); if(!TC) return toast('Portfolio nicht erreichbar'); renderTrcm(); renderTrcmSheet(); openSheet('#trcmSheet'); }
-async function trcmAdmin(path, method, body, errBox){
-  try{ TC=await api('/api/admin/trcm'+path,{method,body}); renderTrcm(); renderTrcmSheet(); if(errBox) $(errBox).hidden=true; return true; }
-  catch(e){ if(errBox){ $(errBox).textContent=e.message; $(errBox).hidden=false; } else toast(e.message); return false; }
-}
-$('#trcmCard').onclick=openTrcm;
-$('#tcBody').addEventListener('click',e=>{
-  if(e.target.closest('#tcFh')){ location.href='/api/auth/freehomes/start'; return; }
-  if(e.target.closest('#tcPinGo')){ e.preventDefault(); const go=$('#tcPinGo'); go.disabled=true;
-    api('/api/trcm/pin',{body:{pin:$('#tcPin').value}}).then(d=>{ TC=d; renderTrcm(); renderTrcmSheet(); loadDiscover().then(renderDiscover); toast('Portfolio freigeschaltet'); coach('radar'); })
-      .catch(err=>{ $('#tcPinErr').textContent=err.message; $('#tcPinErr').hidden=false; }).finally(()=>{ go.disabled=false; }); return; }
-  const b=e.target.closest('[data-tedit]'); if(!b) return;
-  TE=[...TC.holdings,...TC.closed].find(x=>x.id===+b.dataset.tedit); if(!TE) return;
-  $('#teName').textContent=TE.name; $$('[data-edir]').forEach(o=>o.classList.toggle('on',+o.dataset.edir===TE.dir));
-  $('#teW').value=String(TE.w).replace('.',','); $('#teP0').value=String(TE.p0).replace('.',','); $('#teSince').value=isoDate(TE.since);
-  $('#teP1Box').style.visibility=TE.closedAt?'visible':'hidden'; $('#teP1').value=TE.closedAt?String(TE.price).replace('.',','):'';
-  $('#teNote').value=TE.note||''; $('#teClose').hidden=!!TE.closedAt; $('#teErr').hidden=true;
-  openSheet('#trcmEdit');
-});
-let taTimer=0;
-$('#taQ').addEventListener('input',e=>{ clearTimeout(taTimer); const v=e.target.value.trim(); if(!v){ $('#taRes').hidden=true; return; }
-  taTimer=setTimeout(async()=>{ try{ const r=(await api('/api/search?q='+encodeURIComponent(v))).results;
-    $('#taRes').innerHTML=r.length?r.map(x=>`<button data-tpick="${esc(x.sym)}" data-tname="${esc(x.name)}"><span class="logo">${esc(x.sym.replace(/[.^=].*|\/.*/,'').slice(0,5))}</span><span><b>${esc(x.name)}</b><br><small>${esc(x.type)} · ${esc(x.sym)}</small></span><span class="go">Wählen</span></button>`).join(''):'<div class="note">Kein Treffer.</div>';
-    $('#taRes').hidden=false; }catch(err){ toast(err.message); } },280); });
-$('#taRes').addEventListener('click',e=>{ const b=e.target.closest('[data-tpick]'); if(!b) return;
-  TA.sym=b.dataset.tpick; $('#taSel').innerHTML=`Ausgewählt: <b>${esc(b.dataset.tname)}</b> <span class="muted">(${esc(TA.sym)})</span>`; $('#taSel').hidden=false; $('#taRes').hidden=true; $('#taQ').value=''; });
-$('#tcAdmin').addEventListener('click',e=>{ const d=e.target.closest('[data-tdir]'); if(!d) return; TA.dir=+d.dataset.tdir; $$('[data-tdir]').forEach(o=>o.classList.toggle('on',o===d)); });
-$('#trcmEdit').addEventListener('click',e=>{ const d=e.target.closest('[data-edir]'); if(!d) return; $$('[data-edir]').forEach(o=>o.classList.toggle('on',o===d)); });
-$('#taGo').onclick=async()=>{
-  if(!TA.sym){ $('#taErr').textContent='Bitte zuerst einen Titel auswählen.'; $('#taErr').hidden=false; return; }
-  const ok=await trcmAdmin('/holdings','POST',{sym:TA.sym,dir:TA.dir,w:$('#taW').value,p0:$('#taP0').value,since:$('#taSince').value,note:$('#taNote').value},'#taErr');
-  if(ok){ toast('Titel hinzugefügt'); TA.sym=null; $('#taSel').hidden=true; ['#taW','#taP0','#taNote'].forEach(s=>$(s).value=''); }
-};
-$('#tmPinSave').onclick=async()=>{ const v=$('#tmPin').value.trim(); if(!v) return toast('Bitte einen PIN eingeben'); if(await trcmAdmin('','PATCH',{pin:v})){ $('#tmPin').value=''; toast('PIN gespeichert, alte Freischaltungen aufgehoben'); } };
-$('#tmSave').onclick=async()=>{ if(await trcmAdmin('','PATCH',{name:$('#tmName').value,team:$('#tmTeam').value,strategy:$('#tmStrat').value})) toast('Beschreibung gespeichert'); };
-$('#teBack').onclick=()=>closeTop();
-$('#teSave').onclick=async()=>{
-  const dir=+($('[data-edir].on')||{dataset:{edir:TE.dir}}).dataset.edir;
-  const b={dir,w:$('#teW').value,p0:$('#teP0').value,since:$('#teSince').value,note:$('#teNote').value}; if(TE.closedAt) b.p1=$('#teP1').value;
-  if(await trcmAdmin('/holdings/'+TE.id,'PATCH',b,'#teErr')){ closeTop(); toast('Korrektur gespeichert'); }
-};
-$('#teClose').onclick=async()=>{ if(!confirm(`${TE.name} zum aktuellen Kurs verkaufen?`)) return;
-  if(await trcmAdmin('/holdings/'+TE.id+'/close','POST',{},'#teErr')){ closeTop(); toast('Titel verkauft'); } };
-$('#teDel').onclick=async()=>{ if(!confirm(`Eintrag „${TE.name}“ endgültig löschen? Nur für Fehleingaben gedacht.`)) return;
-  if(await trcmAdmin('/holdings/'+TE.id,'DELETE',undefined,'#teErr')){ closeTop(); toast('Eintrag gelöscht'); } };
 
 /* ---------- Community-Fonds ---------- */
 function renderFunds(){
@@ -2685,9 +2550,9 @@ document.addEventListener('click',e=>{
     ['markt','depot','fonds','arena','lernen'].forEach(k=>{ const el=$('#tab-'+k); el.hidden=k!==tab; if(k===tab){ el.style.animation='none'; void el.offsetWidth; el.style.animation=''; } });
     const wide=matchMedia('(min-width:1100px)').matches;   // Desktop: Depotkasten bleibt rechts in jedem Bereich
     $('#hero').hidden=!wide&&!(tab==='markt'||tab==='depot'); $('#hero').classList.toggle('tap',tab==='depot'); $('#heroHint').hidden=tab!=='depot';
-    const PT={markt:['Märkte','Aktuelles, Kurse, Smart Money'],depot:['Depot','Positionen, Orders, Verlauf'],fonds:['Entdecken','TRCM Portfolio, Anleger kopieren, Fonds'],arena:['Arena','Rangliste, private Arenen, Talente'],lernen:['Lernen','14 Lektionen von Florian Homm']}[tab];
+    const PT={markt:['Märkte','Aktuelles, Kurse, Smart Money'],depot:['Depot','Positionen, Orders, Verlauf'],fonds:['Entdecken','Anleger kopieren, Großinvestoren, Fonds'],arena:['Arena','Rangliste, private Arenen, Talente'],lernen:['Lernen','15 Lektionen von Florian Homm']}[tab];
     $('#pageT').textContent=PT[0]; $('#pageS').textContent=PT[1]; $('#pageH').style.animation='none'; void $('#pageH').offsetWidth; $('#pageH').style.animation='';
-    if(tab==='depot'&&!S.pos.length) coach('empty'); if(tab==='arena'){ coach('arena'); loadLB().then(renderArena); } if(tab==='fonds'){ coach('fundIntro'); loadFunds().then(renderFunds); loadTrcm().then(renderTrcm); loadDiscover().then(renderDiscover); }
+    if(tab==='depot'&&!S.pos.length) coach('empty'); if(tab==='arena'){ coach('arena'); loadLB().then(renderArena); } if(tab==='fonds'){ coach('fundIntro'); loadFunds().then(renderFunds); loadDiscover().then(renderDiscover); }
     window.scrollTo({top:0,behavior:'smooth'}); }
 });
 matchMedia('(min-width:1100px)').addEventListener('change',e=>{ $('#hero').hidden=!e.matches&&!(ui.tab==='markt'||ui.tab==='depot'); });
@@ -2800,7 +2665,7 @@ async function refresh(manual){
 }
 async function enter(){
   $('#ob').hidden=true;
-  await Promise.all([refresh(false), loadLB(), loadFunds(), loadTrcm(), loadDiscover(), loadArenas(), loadSmart(),
+  await Promise.all([refresh(false), loadLB(), loadFunds(), loadDiscover(), loadArenas(), loadSmart(),
     api('/api/radar').then(d=>{ RD=d.radar||{}; HN=d.homm||null; $('#radarAsof').textContent=d.live?'Live · Finnhub':'Stand '+new Date().toLocaleDateString('de-DE'); }).catch(()=>{}),
     api('/api/audio').then(d=>{ AUDIO=new Set(d.files); }).catch(()=>{}), loadNews(), loadResearch()]);
   setInterval(()=>{ loadResearch().then(renderResearch); }, 60*60000);
@@ -2818,7 +2683,7 @@ async function enter(){
 }
 async function boot(){
   renderLessons();
-  try{ CFG=await api('/api/config'); if(CFG.academy) $('#acadLink').href=CFG.academy; }catch(e){}
+  try{ CFG=await api('/api/config'); if(CFG.academy) $('#acadLink').href=CFG.academy; if(CFG.costs) COSTS=CFG.costs; }catch(e){}
   try{ ME=(await api('/api/me')).user; }catch(e){}
   const pm=location.pathname.match(/^\/a\/([\w-]+)/);
   if(pm){ try{ sessionStorage.setItem('joinSlug',pm[1]); }catch(e){} }
@@ -2827,7 +2692,7 @@ async function boot(){
   if(ME) await enter(); else { showAuth(); refresh(false);
     if(pm) api('/api/arenas/by/'+pm[1]).then(a=>{ $('#authErr').innerHTML=`Sie wurden in die Arena <b>${esc(a.name)}</b> eingeladen (${a.members} ${a.members===1?'Mitglied':'Mitglieder'}). Melden Sie sich an oder registrieren Sie sich, um beizutreten.`; $('#authErr').hidden=false; $('#authErr').style.cssText='background:rgba(198,164,108,.1);border-color:var(--line-gold);color:var(--gold-p)'; }).catch(()=>{}); }
   setInterval(()=>refresh(false),30000);
-  setInterval(()=>{ if(ui.tab==='arena') loadLB().then(renderArena); if(ui.tab==='fonds'){ loadFunds().then(renderFunds); loadTrcm().then(renderTrcm); loadDiscover().then(renderDiscover); } },60000);
+  setInterval(()=>{ if(ui.tab==='arena') loadLB().then(renderArena); if(ui.tab==='fonds'){ loadFunds().then(renderFunds); loadDiscover().then(renderDiscover); } },60000);
 }
 $('#refreshBtn').onclick=()=>refresh(true);
 boot();

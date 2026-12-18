@@ -3,14 +3,14 @@
 // (FREEHOMES_FEED_TOKEN oder FREEHOMES_FEED_USER/FREEHOMES_FEED_PASS), ersatzweise ein RSS/Atom/JSON-Feed
 // (FREEHOMES_NEWS_URL) oder die Pflege über den Admin-Zugang.
 // Für alle sichtbar: dass es eine Meldung gibt, das Datum und die betroffenen Titel. Überschrift, Text, Chart und Video
-// sehen nur Free-Homes-Mitglieder und Admins (wie die Titel des TRCM Portfolios). Jede Meldung verweist auf den
+// sehen nur Free-Homes-Mitglieder und Admins. Jede Meldung verweist auf den
 // Homm Long Short Börsenbrief als Vertiefung.
 const fs = require('fs');
 const path = require('path');
 const db = require('./db');
 const config = require('./config');
 const market = require('./market');
-const trcm = require('./trcm');
+const roles = require('./roles');
 
 db.exec(`
 CREATE TABLE IF NOT EXISTS homm_news (
@@ -56,7 +56,7 @@ const q = {
 };
 
 const err = (msg, status = 400) => Object.assign(new Error(msg), {status});
-const isAdmin = trcm.isAdmin, isMember = trcm.isMember;
+const isAdmin = roles.isAdmin, isMember = roles.isMember;
 const name = sym => (market.INSTRUMENTS[sym] || {}).n || sym;
 const fh = config.freehomesFeed;
 let syncState = {at: 0, ok: null, added: 0, error: '', mode: fh.token || fh.user ? 'freehomes' : config.freehomesNewsUrl ? 'feed' : 'aus'};

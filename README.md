@@ -20,7 +20,6 @@ Idee, Konzept und alle Funktionen im Überblick: [docs/KONZEPT.md](docs/KONZEPT.
 | **Anleger kopieren** | Copy Trading wie bei Social-Trading-Plattformen: Trader der Arena mit Rendite (Woche, Monat, gesamt), Risikowert 1–7 und Zahl der Kopierer. Beim Kopieren werden die offenen Positionen anteilig übernommen und jeder neue Trade sowie jedes Schließen automatisch nachgebildet |
 | **Großinvestoren** | Depots bekannter Investoren (Buffett, Ackman, Dalio, Druckenmiller u. a.) aus den öffentlichen 13F-Meldungen an die SEC, als kopierbares Depot mit Anteilswert |
 | **Community-Fonds** | Mitglieder gründen eigene Aktienpakete (3–10 Werte, long/short, Gewichte), andere investieren Spielgeld; Anteilswert startet bei 100 |
-| **TRCM Portfolio** | Portfolio des Analystenteams von Florian Homm, mit Verweis auf den Homm Long Short Börsenbrief. Wertentwicklung für alle sichtbar, **gehaltene Titel nur für Free-Homes-Mitglieder**. Gepflegt über den Admin-Zugang |
 | **Private Arenen** | Eigene Gruppen mit Freunden und Kollegen wie bei einer Tipprunde: eröffnen, per Link, WhatsApp oder QR-Code einladen, Rangliste mit Auf- und Abstiegen, Aktivitäts-Feed mit Reaktionen, Gruppen-Liga. Wahlweise mit dem Hauptdepot oder einem eigenen Arena-Depot (neu oder als Kopie des Hauptdepots) |
 | **Scouting & Talents** | Nachricht von Florian Homm, Talent-Score, Stufen bis zum Pitch beim Analystenteam, Vorstellung mit Einwilligung, Scouting-Board für Admins |
 | **Depot im Detail** | Tippen auf den Depotkasten im Bereich Depot: Rendite seit Start, Verlauf gegen MSCI World (Start = 100), Aufteilung nach Aktien, ETFs, Rohstoffen, Indizes, Krypto, Fonds und Bargeld, Monatsrenditen, größter Rückgang, Trefferquote, Sharpe Ratio, bester und schwächster Trade |
@@ -155,7 +154,7 @@ Im Bereich **Arena → Talente** steht die Nachricht von Florian Homm (Text in `
 
 Florian Homm veröffentlicht bei Free Homes täglich ein Posting (Überschrift, Chart, deutscher Text, Quelle) und einmal die Woche ein Video. Die Arena übernimmt diese Beiträge alle 30 Minuten und mischt sie in das Smart-Money-Radar: als Karte zwischen Insider-, Analysten- und Großinvestoren-Signalen und im Smart-Money-Feld jedes Titels, der im Posting vorkommt (erkannt über `$NVDA`-Kürzel und bekannte Namen wie NVIDIA, SAP, DAX, Bitcoin).
 
-**Sperre wie beim TRCM Portfolio:** Der neueste Beitrag steht unter „Aktuell“ als dritter Eintrag im Stil der Nachrichten (Quellenzeile „Florian Homm · Free Homes“), im Fenster dann mit Überschrift und Teaser (erster Satz). Wer nicht über Free Homes angemeldet ist, kommt danach an die Paywall: Text, Chart und Video werden Nicht-Mitgliedern gar nicht erst vom Server geliefert, das Fenster zeigt den Hinweis mit dem Knopf „Mit Free Homes anmelden“. Chart-Bilder legt der Server lokal unter `DATA_DIR/homm/` ab und liefert sie nur an Mitglieder aus (`/api/homm/:id/image`), weil die Bild-Links von Free Homes signiert sind und ablaufen.
+**Sperre für Nichtmitglieder:** Der neueste Beitrag steht unter „Aktuell“ als dritter Eintrag im Stil der Nachrichten (Quellenzeile „Florian Homm · Free Homes“), im Fenster dann mit Überschrift und Teaser (erster Satz). Wer nicht über Free Homes angemeldet ist, kommt danach an die Paywall: Text, Chart und Video werden Nicht-Mitgliedern gar nicht erst vom Server geliefert, das Fenster zeigt den Hinweis mit dem Knopf „Mit Free Homes anmelden“. Chart-Bilder legt der Server lokal unter `DATA_DIR/homm/` ab und liefert sie nur an Mitglieder aus (`/api/homm/:id/image`), weil die Bild-Links von Free Homes signiert sind und ablaufen.
 
 **Kopplung an den Börsenbrief:** Jede Meldung trägt den Kasten „Vertiefung: Homm Long Short Börsenbrief“ mit Link (`BOERSENBRIEF_URL`, je Meldung im Admin überschreibbar).
 
@@ -198,42 +197,30 @@ US-Vermögensverwalter mit mehr als 100 Mio. $ melden ihre Aktienpositionen jede
 
 Hinweis in der App: keine Verbindung zu den genannten Personen, keine Anlageberatung.
 
-## TRCM Portfolio und Admin-Zugang
+## Admin-Zugang
 
-Das TRCM Portfolio steht im Bereich „Entdecken“ ganz oben, darunter der Verweis auf den [Homm Long Short Börsenbrief](https://homm-longshort.com/). Alle sehen Name, Team, Strategie, Wertentwicklung und die Zahl der Titel. **Welche Titel gehalten werden** (mit Gewichtung, Einstiegskurs, Datum und Notiz) sehen nur Mitglieder, die über Free Homes angemeldet sind, sowie Admins. Die Titel des Portfolios tauchen auch nicht in der öffentlichen Kursliste auf.
+Admins pflegen Postings, Talente-Board und Redaktionsnotizen. Rechte vergibt `node scripts/admin.js <E-Mail>` oder `ADMIN_EMAILS` in der `.env` (beim Login über Free Homes). Eigene Konten (E-Mail + Passwort) prüfen die E-Mail-Adresse nicht, daher vorher sicherstellen, dass das Konto der richtigen Person gehört.
 
-**Admins** sehen im Portfolio zusätzlich den Bereich „Admin“:
+## Kosten im Spiel: Spread, Finanzierung, Leihgebühr, Zeitwert
 
-- Titel hinzufügen (Suche über alle Werte der Arena und jede US-Aktie), long oder short, Gewichtung in %, Einstiegskurs (leer = aktueller Kurs), Einstiegsdatum, Notiz für Mitglieder
-- Jede Position nachträglich korrigieren: Richtung, Gewichtung, Einstiegskurs, Datum, Notiz, bei verkauften Titeln auch den Ausstiegskurs
-- Titel verkaufen (schließt zum aktuellen Kurs, erscheint unter „Verkaufte Titel“) oder Fehleingaben löschen
-- Name, Team und Strategie bearbeiten
-- Änderungsprotokoll: wer hat wann was geändert
+Die Arena rechnet die Kosten echter Produkte ein und zeigt sie vor jedem Klick im Handelsblatt (beide Modi), dazu je Position „Kosten bisher“:
 
-Berechnung: Wertentwicklung je Titel seit Einstieg; das Portfolio gewichtet die Titel mit ihren Prozentwerten, der nicht investierte Rest gilt als Barreserve.
+| Produkt | Kosten | Satz |
+|---|---|---|
+| Aktie, ETF, Rohstoff, Index | Spread beim Einstieg | 0,05 % des Einsatzes (Krypto 0,1 %) |
+| Leerverkauf | Spread + Leihgebühr je Tag | 0,01 % des Einsatzes je Tag (≈ 3,7 % p. a.) |
+| Hebel | Spread auf die Positionsgröße + Finanzierung je Tag | 0,05 % bzw. 0,02 % je Tag (≈ 7,3 % p. a.); Devisen 0,01 % bzw. 0,005 % je Tag (≈ 1,8 % p. a.) |
+| Option | Aufgeld auf die faire Prämie (Black-Scholes) + täglicher Zeitwertverlust | 3 % Aufgeld; Zeitwert nach Restlaufzeit und Volatilität |
 
-**Admin-Rechte vergeben** (das Konto muss vorher in der Arena registriert sein):
-
-```bash
-cd /opt/investment-arena
-docker compose exec app node scripts/admin.js grant name@beispiel.de
-docker compose exec app node scripts/admin.js list
-docker compose exec app node scripts/admin.js revoke name@beispiel.de
-```
-
-Wichtig: Eigene Konten (E-Mail + Passwort) prüfen die E-Mail-Adresse nicht. Vor dem Vergeben daher sicherstellen, dass das Konto wirklich der richtigen Person gehört (Name wird angezeigt). Sobald der Free-Homes-Login aktiv ist, genügt `ADMIN_EMAILS` in der `.env`: Diese Adressen werden beim Login über Free Homes automatisch Admin, wenn Keycloak die Adresse als bestätigt meldet.
+Die Sätze stehen in `server/game.js` (`COSTS`) und werden über `/api/config` an den Client gegeben. Lektion „Kosten: Spread, Finanzierung, Zeitwert“ erklärt sie, das Handelsblatt zeigt „Kosten bei 30 Tagen Haltedauer“.
 
 ## Startseite (Landingpage)
 
-`/start` ist die öffentliche Startseite (`public/start.html`): Hero mit Live-Kursen und erstem Trade ohne Konto, Ablauf in drei Stufen, Mentoren (Florian Homm, TRCM-Team, Redaktion, zwei freie Plätze), Mechanik, Chance des Tages, Rangliste und Preise live aus der API, Lektionen, Vergleich Gast/Konto/Free-Homes-Mitglied, FAQ. Links wie `/?demo=1&sym=BTC/EUR&dir=short` legen ein Demo-Konto an und öffnen direkt das Handelsblatt. Die App selbst bleibt unter `/`.
-
-## PIN für das TRCM Portfolio
-
-Die Titel des TRCM Portfolios sehen Free-Homes-Mitglieder, Admins und alle, die den PIN aus dem aktuellen Homm Long Short Börsenbrief eingeben (er steht dort auf der letzten Seite). Admins setzen den PIN im Portfolio-Blatt unter „Admin → PIN aus dem Börsenbrief“; ein neuer PIN hebt alle bisherigen Freischaltungen auf, sodass mit jeder Ausgabe neu eingegeben werden muss. Gespeichert wird nur ein Hash, das Protokoll zeigt nie den Wert. `TRCM_PIN` in der `.env` dient als Startwert, bis ein Admin den PIN in der App setzt.
+`/start` ist die öffentliche Startseite (`public/start.html`): Hero mit Live-Kursen und erstem Trade ohne Konto, Ablauf in drei Stufen, Mentoren (Florian Homm, Analystenteam, Redaktion, zwei freie Plätze), Mechanik, Chance des Tages, Rangliste und Preise live aus der API, Lektionen, Vergleich Gast/Konto/Free-Homes-Mitglied, FAQ. Links wie `/?demo=1&sym=BTC/EUR&dir=short` legen ein Demo-Konto an und öffnen direkt das Handelsblatt. Die App selbst bleibt unter `/`.
 
 ## Florians Tonspuren
 
-MP3-Dateien mit den Namen aus [`public/audio/AUFNAHMELISTE.md`](public/audio/AUFNAHMELISTE.md) in `public/audio/` legen (33 Texte). Die App erkennt sie automatisch; fehlt eine Datei, liest die Browser-Stimme vor. Im Docker-Betrieb ist der Ordner eingebunden (`/opt/investment-arena/public/audio/`), ein neuer Build ist nicht nötig.
+MP3-Dateien mit den Namen aus [`public/audio/AUFNAHMELISTE.md`](public/audio/AUFNAHMELISTE.md) in `public/audio/` legen (34 Texte). Die App erkennt sie automatisch; fehlt eine Datei, liest die Browser-Stimme vor. Im Docker-Betrieb ist der Ordner eingebunden (`/opt/investment-arena/public/audio/`), ein neuer Build ist nicht nötig.
 
 Erzeugung mit ElevenLabs (geklonte Stimme von Florian Homm, Modell `eleven_multilingual_v2`):
 
@@ -279,9 +266,6 @@ Mitgelieferte Fallback-Daten (`server/fallback/`) halten die App auch ohne Live-
 | POST | `/api/orders`, `/api/positions/:id/close` | Order eröffnen, Position schließen |
 | GET | `/api/leaderboard`, `/api/profile/:id` | Rangliste, Trader-Profil |
 | GET/POST | `/api/funds`, `/api/funds/:id`, `/api/funds/:id/invest` | Community-Fonds |
-| GET | `/api/trcm` | TRCM Portfolio (Titel für Free-Homes-Mitglieder, Admins und nach PIN-Eingabe) |
-| POST | `/api/trcm/pin` | PIN aus dem aktuellen Börsenbrief eingeben, schaltet die Titel für dieses Konto frei (6 Versuche pro Minute) |
-| PATCH/POST/DELETE | `/api/admin/trcm`, `/api/admin/trcm/holdings[/:id[/close]]` | Pflege des TRCM Portfolios (nur Admins) |
 | GET | `/api/chart?sym=…&r=1d\|5d\|1mo\|1y\|5y` | Kursverlauf für den Chart |
 | GET | `/api/discover` | Trader zum Kopieren mit Kennzahlen, Großinvestoren |
 | GET | `/api/smart`, `/api/smart/:sym` | Smart Money: 13F-Bewegungen, Insider aus SEC Form 4 (`insiders`), Stimmen (`voices`); je Titel Halter und aktuelle Insider-Meldungen |
@@ -302,7 +286,7 @@ server/        Node-Server ohne Framework (http, node:sqlite)
   auth.js      Konten, Sessions (HttpOnly-Cookie), Demo, Free Homes (OIDC + PKCE)
   game.js      Orders, Bewertung, Stop-Loss/Knock-out/Verfall, Abzeichen
   funds.js     Community-Fonds und Anteilswerte
-  trcm.js      TRCM Portfolio (Admin-Pflege, Protokoll)
+  roles.js     Rollen (Admin, Free-Homes-Mitglied)
   homm.js      Postings von Florian Homm aus Free Homes (Import, Mitglieder-Sperre, Admin-Pflege)
   news.js      Aktuell: Nachrichten mit Marktwirkung aus RSS und Finnhub, alle 240 Minuten
   popular.js   Beliebteste Titel des Tages für die Kursübersicht (ohne Daten: Top des Quartals)

@@ -39,7 +39,7 @@ Die App hat fünf Bereiche im Menü unten:
 |---|---|
 | **Märkte** | Depotwert, Florians Erklärungen, Suche, Aktuell (Nachrichten mit Marktwirkung und der Beitrag von Florian Homm aus Free Homes), Kurse in der Übersicht (3 Aktien, 2 Rohstoffe, 2 ETFs, 2 Devisen, 2 Kryptowerte) oder als volle Liste, Chancen des Tages (fünf Slider), Smart-Money-Radar, Fair-Play-Hinweis |
 | **Depot** | Kopierte Anleger, offene Positionen, Verlauf, Zurücksetzen |
-| **Entdecken** | TRCM Portfolio, Anleger kopieren, Großinvestoren, Community-Fonds |
+| **Entdecken** | Anleger kopieren, Großinvestoren, Community-Fonds |
 | **Arena** | Drei Reiter: Global (Preise, Profil, Rangliste), Meine Arenen (private Arenen, Gruppen-Liga), Talente (Scouting & Talents) |
 | **Lernen** | 14 Lektionen von Florian Homm |
 
@@ -89,7 +89,7 @@ Die App hat fünf Bereiche im Menü unten:
 - **Analystenkonsens** mit Florians Hinweis bei großer Einigkeit
 - **Quartalszahlen**, ungewöhnliches Volumen, Schlagzeilen
 
-**Florian Homm aus Free Homes:** Seine täglichen Postings (Überschrift, Chart, deutscher Text) und das Wochenvideo werden alle 30 Minuten aus Free Homes übernommen und ins Radar gemischt: als Karte zwischen den Signalen und im Smart-Money-Feld jedes genannten Titels. Für alle sichtbar ist nur, dass es ein Posting gibt, mit Datum und Titelbezug. Überschrift, Text, Chart und Video sehen nur Free-Homes-Mitglieder, alle anderen eine unscharfe Karte mit Schloss und „Mit Free Homes anmelden“, wie beim TRCM Portfolio. Jede Meldung trägt den Verweis „Vertiefung im Homm Long Short Börsenbrief“.
+**Florian Homm aus Free Homes:** Seine täglichen Postings (Überschrift, Chart, deutscher Text) und das Wochenvideo werden alle 30 Minuten aus Free Homes übernommen und ins Radar gemischt: als Karte zwischen den Signalen und im Smart-Money-Feld jedes genannten Titels. Für alle sichtbar ist nur, dass es ein Posting gibt, mit Datum und Titelbezug. Überschrift, Text, Chart und Video sehen nur Free-Homes-Mitglieder, alle anderen eine unscharfe Karte mit Schloss und „Mit Free Homes anmelden“. Jede Meldung trägt den Verweis „Vertiefung im Homm Long Short Börsenbrief“.
 
 *Options-Flow, Dark Pool und Kongress-Trades (z. B. Unusual Whales) sind nicht enthalten: Die Anzeige in einer öffentlichen App braucht dort eine Enterprise-Lizenz (ab etwa 625–750 $ im Monat).*
 
@@ -138,13 +138,6 @@ Die auffälligsten Signale des Tages als Karten, vorne die größte Bewegung der
 ---
 
 ## 7. Entdecken
-
-### TRCM Portfolio
-Das Portfolio des **Analystenteams von Florian Homm**, long und short, aktiv gemanagt.
-- **Für alle sichtbar:** Wertentwicklung, Tagesveränderung, Anzahl der Titel, Strategie.
-- **Nur für Free-Homes-Mitglieder:** die gehaltenen Titel mit Gewichtung, Einstiegskurs, Datum, aktuellem Kurs und Begründung, dazu die verkauften Titel. Die Titel erscheinen auch nicht in der öffentlichen Kursliste.
-- **Verweis** auf den Homm Long Short Börsenbrief (homm-longshort.com).
-- **Pflege über den Admin-Zugang:** Titel hinzufügen, nachträglich korrigieren (Richtung, Gewichtung, Einstiegskurs, Datum, Notiz, Ausstiegskurs), verkaufen, Fehleingaben löschen, Beschreibung ändern. Jede Änderung steht im Änderungsprotokoll.
 
 ### Anleger kopieren (Copy Trading)
 Wie bei Social-Trading-Plattformen, mit den Tradern der Arena:
@@ -253,7 +246,6 @@ Das Besondere der Arena: Die besten Investoren und Gruppen können sich beim **A
 ## 11. Verwaltung (Admin)
 
 - **Admin-Rechte** vergibt der Betreiber auf dem Server (`scripts/admin.js`) oder automatisch für bestätigte Free-Homes-Adressen aus der Einstellung `ADMIN_EMAILS`.
-- **TRCM Portfolio** pflegen (siehe Abschnitt 7).
 - **Scouting-Board** (siehe Abschnitt 8).
 
 ---
@@ -272,10 +264,10 @@ Das Besondere der Arena: Die besten Investoren und Gruppen können sich beim **A
 
 | Baustein | Rolle in der Arena |
 |---|---|
-| **Free Homes** | Login, Zugang zu den Titeln des TRCM Portfolios und zu den Postings von Florian Homm im Radar, Voraussetzung für die Talent-Wertung, Preis (Free-Homes-Abo) |
-| **Homm Long Short Börsenbrief** | Verweis im TRCM Portfolio und an jedem Posting von Florian Homm, Preis (Abo), Hintergründe und Analysen |
+| **Free Homes** | Login, Zugang zu den Postings von Florian Homm im Radar, Voraussetzung für die Talent-Wertung, Preis (Free-Homes-Abo) |
+| **Homm Long Short Börsenbrief** | Verweis an jedem Posting von Florian Homm, Preis (Abo), Hintergründe und Analysen |
 | **Short-Selling-Kurs / Long & Short Workshop** | Hauptpreis des Monats |
-| **Analystenteam von Florian Homm** | TRCM Portfolio, Scouting & Talents, Pitch-Day |
+| **Analystenteam von Florian Homm** | Scouting & Talents, Pitch-Day |
 | **Partner und Sponsoren** | zusätzliche Preise (in Vorbereitung) |
 
 ---
@@ -302,7 +294,7 @@ Das Besondere der Arena: Die besten Investoren und Gruppen können sich beim **A
 
 - [ ] Yahoo Finance durch einen lizenzierten Kursanbieter ersetzen, Anzeigerechte bei Finnhub klären
 - [ ] Impressum, Datenschutzerklärung und Teilnahmebedingungen (Preise, Scouting als Chance auf ein Gespräch, kein Stellenangebot, Einwilligung zur Weitergabe)
-- [ ] Rechtliche Prüfung: Anzeige der TRCM-Titel und der Großinvestoren-Depots (mögliche Einordnung als Anlageempfehlung)
+- [ ] Rechtliche Prüfung: Anzeige der Großinvestoren-Depots (mögliche Einordnung als Anlageempfehlung)
 - [ ] Texte und Nachricht von Florian Homm freigeben, Tonspuren einsprechen
 - [ ] Free-Homes-Login freischalten (Zugang bei Free Homes einrichten lassen)
 - [ ] Zugang zu den Postings von Florian Homm bei Free Homes einrichten (fester Schlüssel oder Lesekonto mit Direct Access Grants)

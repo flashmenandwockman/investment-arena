@@ -61,7 +61,7 @@ test('Registrieren, Handeln, Schließen, Abmelden', async () => {
   const id = o.data.state.positions[0].id;
   const cl = await c(`/api/positions/${id}/close`, {});
   assert.strictEqual(cl.status, 200);
-  assert.ok(Math.abs(cl.data.state.cash - 98000) < 1);
+  assert.ok(cl.data.state.cash < 98000 && cl.data.state.cash > 97980, 'Erlös abzüglich Spread (0,05 % der Positionsgröße 25.000 €)');
 
   assert.strictEqual((await c('/api/state/reset', {})).status, 400, 'Zurücksetzen nur mit Bestätigung');
   assert.strictEqual((await c('/api/state')).data.positions.length, 1);
@@ -129,50 +129,6 @@ test('Free-Homes-Login ist ohne Konfiguration aus', async () => {
   assert.strictEqual(r.status, 404);
 });
 
-test('TRCM-Portfolio: Admin pflegt, nur Mitglieder sehen die Titel', async () => {
-  const db = require('../server/db');
-  const admin = client(), member = client(), guest = client();
-  await admin('/api/auth/register', {name: 'Analyst', email: 'analyst@trcm.de', password: 'geheim1234'});
-  await member('/api/auth/register', {name: 'Mitglied', email: 'm@fh.de', password: 'geheim1234'});
-  await guest('/api/auth/demo', {});
-
-  // Ohne Admin-Rolle keine Pflege
-  assert.strictEqual((await admin('/api/admin/trcm/holdings', {sym: 'AAPL', w: 10})).status, 403);
-  db.prepare("UPDATE users SET role = 'admin' WHERE email = ?").run('analyst@trcm.de');
-  db.prepare("UPDATE users SET provider = 'freehomes', provider_sub = 'fh-1' WHERE email = ?").run('m@fh.de');
-  assert.strictEqual((await admin('/api/me')).data.user.admin, true);
-
-  const a = await admin('/api/admin/trcm/holdings', {sym: 'AAPL', dir: 1, w: 20, note: 'Kernposition'});
-  assert.strictEqual(a.status, 200);
-  assert.strictEqual((await admin('/api/admin/trcm/holdings', {sym: 'AAPL', w: 5})).status, 400, 'kein Titel doppelt');
-  const t = await admin('/api/admin/trcm/holdings', {sym: 'TSLA', dir: -1, w: 10, p0: '500,5', since: '2026-01-15'});
-  const tsla = t.data.holdings.find(h => h.sym === 'TSLA');
-  assert.strictEqual(tsla.p0, 500.5);
-  assert.ok(tsla.perf > 0, 'Short gewinnt, wenn der Kurs unter dem Einstieg liegt');
-
-  // Korrektur, Verkauf, Löschen
-  const aapl = t.data.holdings.find(h => h.sym === 'AAPL');
-  const c = await admin(`/api/admin/trcm/holdings/${aapl.id}`, {w: 25, p0: 100}, 'PATCH');
-  assert.strictEqual(c.data.holdings.find(h => h.sym === 'AAPL').w, 25);
-  const cl = await admin(`/api/admin/trcm/holdings/${tsla.id}/close`, {});
-  assert.strictEqual(cl.data.holdings.length, 1);
-  assert.strictEqual(cl.data.closed[0].sym, 'TSLA');
-  assert.ok(cl.data.log.length >= 4, 'Änderungen werden protokolliert');
-
-  // Sichtbarkeit
-  const pub = await guest('/api/trcm');
-  assert.strictEqual(pub.data.count, 1);
-  assert.ok(pub.data.perf !== 0);
-  assert.strictEqual(pub.data.holdings, undefined, 'Gäste sehen keine Titel');
-  assert.strictEqual(pub.data.log, undefined);
-  assert.strictEqual((await client()('/api/trcm')).data.holdings, undefined, 'ohne Anmeldung keine Titel');
-  const mem = await member('/api/trcm');
-  assert.strictEqual(mem.data.holdings[0].sym, 'AAPL');
-  assert.strictEqual(mem.data.log, undefined, 'Protokoll nur für Admins');
-  assert.strictEqual((await member(`/api/admin/trcm/holdings/${aapl.id}`, undefined, 'DELETE')).status, 403);
-
-  assert.strictEqual((await admin(`/api/admin/trcm/holdings/${aapl.id}`, undefined, 'DELETE')).data.holdings.length, 0);
-});
 
 test('Copy Trading: Positionen übernehmen, nachbilden, beenden', async () => {
   const leader = client(), fan = client();
@@ -558,33 +514,37 @@ test('Redaktionsschlüssel: Einordnung ohne Login, falscher Schlüssel abgelehnt
   config.researchToken = '';
 });
 
-test('TRCM-Portfolio: PIN aus dem Börsenbrief schaltet die Titel frei', async () => {
-  const db = require('../server/db');
-  const admin = client(), reader = client();
-  await admin('/api/auth/register', {name: 'Chef', email: 'chef@trcm.de', password: 'geheim1234'});
-  db.prepare("UPDATE users SET role = 'admin' WHERE email = ?").run('chef@trcm.de');
-  await reader('/api/auth/demo', {});
-  // Ohne PIN: keine Titel, kein PIN-Zugang
-  let v = await reader('/api/trcm');
-  assert.strictEqual(v.data.member, false); assert.strictEqual(v.data.unlocked, false);
-  // Admin setzt den PIN; ungültige Werte werden abgelehnt
-  assert.strictEqual((await admin('/api/admin/trcm', {pin: 'x'}, 'PATCH')).status, 400);
-  const set = await admin('/api/admin/trcm', {pin: 'Homm 4821'}, 'PATCH');
-  assert.strictEqual(set.status, 200); assert.strictEqual(set.data.pin, true);
-  assert.ok(set.data.log.some(l => l.action === 'PIN'), 'Protokoll ohne PIN-Wert');
-  assert.ok(!JSON.stringify(set.data.log).includes('4821'), 'PIN steht nicht im Protokoll');
-  // Falscher PIN
-  const bad = await reader('/api/trcm/pin', {pin: '0000'});
-  assert.strictEqual(bad.status, 403);
-  // Richtiger PIN (Leerzeichen egal) schaltet frei
-  const ok = await reader('/api/trcm/pin', {pin: 'homm4821'.toUpperCase().replace('HOMM', 'Homm')});
-  assert.strictEqual(ok.status, 200); assert.strictEqual(ok.data.member, true); assert.strictEqual(ok.data.unlocked, true);
-  assert.ok(Array.isArray(ok.data.holdings), 'Titel sichtbar');
-  v = await reader('/api/trcm'); assert.strictEqual(v.data.member, true, 'Freischaltung bleibt');
-  // Neuer PIN hebt die Freischaltung auf
-  await admin('/api/admin/trcm', {pin: '9999'}, 'PATCH');
-  v = await reader('/api/trcm'); assert.strictEqual(v.data.member, false, 'alte Freischaltung aufgehoben');
-  assert.strictEqual((await reader('/api/trcm/pin', {pin: '9999'})).data.member, true);
-  // Ohne Anmeldung kein Zugang
-  const anon = client(); assert.strictEqual((await anon('/api/trcm/pin', {pin: '9999'})).status, 401);
+
+test('Kosten: Spread, Finanzierung, Leihgebühr und Options-Aufgeld sind eingerechnet und sichtbar', async () => {
+  const game = require('../server/game');
+  const c = client(); await c('/api/auth/demo', {}); await c('/api/state', {mode: 'pro'}, 'PATCH');
+  const cfg = await c('/api/config');
+  assert.ok(cfg.data.costs && cfg.data.costs.feeLev === 0.0002 && cfg.data.costs.spread.option === 0.03, 'Kostensätze öffentlich');
+  // Aktie long: Einstieg zum Briefkurs, Spread 0,05 % des Einsatzes
+  const a = await c('/api/orders', {sym: 'AAPL', dir: 1, amt: 10000, kind: 'stock'});
+  const pa = a.data.state.positions.find(p => p.sym === 'AAPL');
+  assert.ok(pa.entry > pa.mid && Math.abs(pa.entry / pa.mid - 1.0005) < 1e-9, 'Einstieg über dem Mittelkurs');
+  assert.ok(Math.abs(pa.spread - 5) < 1e-6 && Math.abs(pa.pl + 5) < 0.01, 'Spread sofort als Kosten sichtbar');
+  // Hebel: Spread auf die Positionsgröße, Finanzierung je Tag, Knock-out vom Einstieg
+  const l = await c('/api/orders', {sym: 'NVDA', dir: 1, amt: 1000, kind: 'lev', lev: 5});
+  const pl = l.data.state.positions.find(p => p.sym === 'NVDA');
+  assert.ok(Math.abs(pl.spread - 2.5) < 1e-6, 'Spread auf 5.000 € Positionsgröße');
+  assert.ok(Math.abs(pl.feeDay - 1) < 1e-9, 'Finanzierung 1 € je Tag bei 5.000 € Position');
+  assert.ok(Math.abs(pl.ko / pl.entry - 0.8) < 1e-9, 'Knock-out 20 % unter dem Einstieg');
+  // Short: Leihgebühr je Tag
+  const sh = await c('/api/orders', {sym: 'TSLA', dir: -1, amt: 2000, kind: 'stock'});
+  const ps = sh.data.state.positions.find(p => p.sym === 'TSLA');
+  assert.ok(ps.entry < ps.mid && Math.abs(ps.feeDay - 0.2) < 1e-9, 'Leerverkauf zum Geldkurs, 0,20 € Leihgebühr je Tag');
+  // Devisen: kleinerer Spread und geringere Finanzierung
+  const fx = await c('/api/orders', {sym: 'EURUSD=X', dir: 1, amt: 1000, kind: 'lev', lev: 100});
+  const pf = fx.data.state.positions.find(p => p.sym === 'EURUSD=X');
+  assert.ok(Math.abs(pf.spread - 10) < 1e-6 && Math.abs(pf.feeDay - 5) < 1e-9, 'Devisen: 0,01 % Spread, 0,005 % Finanzierung je Tag');
+  // Option: Prämie mit 3 % Aufgeld, Zeitwertverlust je Tag positiv
+  const op = await c('/api/orders', {sym: 'AAPL', dir: 1, amt: 1000, kind: 'option', tenor: 63, mny: 0});
+  if (op.status === 200) {
+    const po = op.data.state.positions.find(p => p.kind === 'option');
+    assert.ok(po.prem > 0 && Math.abs(po.spread - 1000 * (1 - 1 / 1.03)) < 0.01, 'Aufgeld 3 % auf die Prämie');
+    assert.ok(po.thetaDay > 0 && po.pl < 0, 'Zeitwert verfällt, Aufgeld sofort sichtbar');
+  }
+  assert.ok(game.thetaDay({kind: 'lev'}) === 0 && game.feeDay({kind: 'option'}) === 0);
 });

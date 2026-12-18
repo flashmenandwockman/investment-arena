@@ -11,7 +11,7 @@
 // Optional:  ELEVENLABS_MODEL (Standard eleven_multilingual_v2), ELEVENLABS_STABILITY (0.55),
 //            ELEVENLABS_SIMILARITY (0.8), ELEVENLABS_STYLE (0.15)
 //
-// Ergebnis: 33 MP3-Dateien (44,1 kHz, 128 kbit/s) im Zielordner. Bitte den ganzen Ordner (oder als ZIP) zuruecksenden.
+// Ergebnis: 34 MP3-Dateien (44,1 kHz, 128 kbit/s) im Zielordner. Bitte den ganzen Ordner (oder als ZIP) zuruecksenden.
 // Die Dateinamen duerfen nicht geaendert werden, die App erkennt die Dateien am Namen.
 const fs = require("fs"), path = require("path");
 
@@ -28,6 +28,7 @@ const TEXTE = {
   "otm": "Je weiter aus dem Geld, desto billiger die Option – und desto unwahrscheinlicher, dass sie sich lohnt. Billig ist nicht dasselbe wie günstig.",
   "size": "Setzen Sie nie mehr als fünf bis zehn Prozent Ihres Depots auf eine einzige Idee. Viele, die pleitegegangen sind, lagen gar nicht falsch. Sie waren nur zu groß positioniert.",
   "forex": "Devisen sind der größte Markt der Welt: Jeden Tag werden Billionen gehandelt, rund um die Uhr. Die Kurse bewegen sich oft nur um Zehntelprozent, deshalb gibt es hier Hebel von dreißig bis zweihundert. Bei Hebel zweihundert reicht ein halbes Prozent gegen Sie, und der Einsatz ist weg. Profis handeln Devisen mit kleinen Positionen, engem Stop und einer klaren Meinung zu Zinsen und Notenbanken. Für Privatanleger in der EU sind dreißig erlaubt, mehr bekommen nur Profis. Üben Sie hier, was Sie dort nie ohne Plan tun sollten.",
+  "costs": "Jedes Produkt hat einen Preis, auch wenn er nirgends als Rechnung auftaucht. Erstens der Spread: Sie kaufen immer etwas teurer und verkaufen etwas billiger als der Mittelkurs. Zweitens die Finanzierung: Ein Hebelprodukt kostet jeden Tag Zinsen auf die gesamte Positionsgröße, in der Arena rund sieben Prozent im Jahr. Wer mit Hebel zehn ein halbes Jahr wartet, hat ein Drittel seines Einsatzes allein an Kosten verloren. Drittens der Zeitwert: Eine Option verliert jeden Tag an Wert, auch wenn der Kurs stillsteht, und das Aufgeld des Emittenten ist sofort weg. In der Arena sehen Sie all das vor jedem Klick. Im echten Leben versteckt es sich im Kleingedruckten. Hebel und Optionen sind Werkzeuge für kurze, klare Ideen, nicht zum Liegenlassen.",
   "stop": "Ein Stop-Loss ist Ihre Notbremse. Legen Sie fest, wie viel Sie verlieren wollen, bevor Sie kaufen – nicht danach, wenn die Gefühle mitreden.",
   "live": "Ihre Position läuft jetzt mit dem echten Markt. Alle in der Arena sehen dieselben Kurse. Schauen Sie morgen wieder rein – und bei Optionen denken Sie daran: Die Zeit frisst jeden Tag ein Stück vom Wert.",
   "margin": "Nachschussalarm! Eine Hebelposition hat drei Viertel ihres Einsatzes verloren. Merken Sie sich dieses Gefühl. Genau hier treffen die meisten ihre schlechtesten Entscheidungen.",

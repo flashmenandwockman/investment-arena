@@ -43,7 +43,7 @@ let live = false, updatedAt = 0, kraken = null, cryptoHist = {};
 const viewed = new Map();            // Symbol → Zeitpunkt des letzten Aufrufs
 const histAt = new Map();            // Symbol → Zeitpunkt des letzten Kursverlaufs von Yahoo
 let heldProvider = () => new Set();  // wird von index.js gesetzt (Positionen und Fonds)
-let privateProvider = () => new Set(); // TRCM-Portfolio: Kurse holen, aber nicht öffentlich listen
+let privateProvider = () => new Set(); // Großinvestoren-Titel: Kurse holen, aber nicht öffentlich listen
 let rr = 0;                          // Round-Robin-Zeiger für viele beobachtete Titel
 const privAt = new Map();            // Symbol → letzter Yahoo-Abruf für private Titel
 
@@ -75,7 +75,7 @@ async function finnhubQuote(s, priority) {
 }
 
 /* ---------- welche Zusatztitel werden beobachtet? ---------- */
-// withPrivate: auch Titel, die nur intern beobachtet werden (TRCM-Portfolio) – sie erscheinen nicht in der öffentlichen Liste
+// withPrivate: auch Titel, die nur intern beobachtet werden (Großinvestoren) – sie erscheinen nicht in der öffentlichen Liste
 function watchedExtras(withPrivate) {
   const held = heldProvider(), priv = withPrivate ? privateProvider() : new Set(), now = Date.now(), out = [];
   for (const s of Object.keys(INSTRUMENTS)) {
@@ -93,7 +93,7 @@ async function refresh() {
     ...YAHOO.map(async s => { try { next[s] = await yahoo(s); ok++; } catch (e) {} }),
     ...CRYPTO.map(async s => { try { next[s] = await crypto(s); ok++; } catch (e) {} }),
   ]);
-  // Titel, die nur intern gebraucht werden (TRCM, Großinvestoren): alle 5 Minuten über Yahoo, schont das Finnhub-Kontingent
+  // Titel, die nur intern gebraucht werden (Großinvestoren): alle 5 Minuten über Yahoo, schont das Finnhub-Kontingent
   const pub = new Set(watchedExtras(false));
   const priv = [...privateProvider()].filter(s => !pub.has(s) && INSTRUMENTS[s] && INSTRUMENTS[s].x && Date.now() - (privAt.get(s) || 0) > 5 * 60_000).slice(0, 15);
   await Promise.all(priv.map(async s => { try { next[s] = await yahoo(s); next[s].src = 'yahoo'; privAt.set(s, Date.now()); ok++; } catch (e) {} }));

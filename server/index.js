@@ -12,7 +12,7 @@ const store = require('./store');
 const funds = require('./funds');
 const bots = require('./bots');
 const daybot = require('./daybot');
-const trcm = require('./trcm');
+const roles = require('./roles');
 const homm = require('./homm');
 const news = require('./news');
 const popular = require('./popular');
@@ -47,7 +47,7 @@ function requireUser(req) {
   if (!u) throw Object.assign(new Error('Bitte anmelden'), {status: 401});
   return u;
 }
-const publicUser = u => u && {id: u.id, name: u.name, provider: u.provider, color: u.color, email: u.email || null, bio: u.bio || '', admin: trcm.isAdmin(u), member: trcm.isMember(u)};
+const publicUser = u => u && {id: u.id, name: u.name, provider: u.provider, color: u.color, email: u.email || null, bio: u.bio || '', admin: roles.isAdmin(u), member: roles.isMember(u)};
 const qSetBio = db.prepare('UPDATE users SET bio = ? WHERE id = ?');
 // Depot einer Anfrage: Hauptdepot oder eigenes Arena-Depot (?book=<Arena-ID>)
 function bookOf(u, url) { const b = Number(url.searchParams.get('book')) || 0; return b ? arenas.loadBook(u.id, b) : null; }
@@ -92,7 +92,7 @@ function stateView(userId, bk) {
   const st = bk ? bk.st : store.load(userId), q = market.get();
   const positions = st.pos.map(p => {
     const v = game.value(p, 'now', funds.navOf), I = market.INSTRUMENTS[p.sym] || {};
-    return {...p, value: v, pl: v - p.stake, label: game.label(p), name: p.kind === 'fund' ? p.fundName : I.n,
+    return {...p, value: v, pl: v - p.stake, fees: game.feesOf(p), feeDay: game.feeDay(p), thetaDay: game.thetaDay(p), label: game.label(p), name: p.kind === 'fund' ? p.fundName : I.n,
       price: p.kind === 'fund' ? funds.navOf(p.fundId) : q[p.sym] && q[p.sym].price, cur: p.kind === 'fund' ? 'NAV' : q[p.sym] && q[p.sym].cur,
       fees: game.feesOf(p)};
   });
@@ -145,7 +145,7 @@ function profile(id) {
 async function api(req, res, url) {
   const m = req.method, p = url.pathname;
   try {
-    if (p === '/api/config') return send(res, 200, {version: pkg.version, startCash: config.startCash, freehomes: config.freehomes.enabled, boersenbrief: config.boersenbriefUrl, academy: config.academyUrl});
+    if (p === '/api/config') return send(res, 200, {version: pkg.version, startCash: config.startCash, freehomes: config.freehomes.enabled, boersenbrief: config.boersenbriefUrl, academy: config.academyUrl, costs: game.COSTS});
     if (p === '/api/me' && m === 'GET') return send(res, 200, {user: publicUser(auth.currentUser(req))});
     // Profil: kurze Beschreibung wie bei den Gründungsmitgliedern (z. B. „Studentin, 19 · Krypto & Tech“)
     if (p === '/api/me' && m === 'PATCH') {
@@ -184,7 +184,7 @@ async function api(req, res, url) {
       // Zugang für Admins oder mit dem Redaktionsschlüssel (RESEARCH_TOKEN als Bearer)
       const bearer = (req.headers.authorization || '').replace(/^Bearer\s+/i, '');
       const u = config.researchToken && bearer === config.researchToken ? {id: 0, name: 'Redaktion'} : requireUser(req);
-      if (u.id !== 0 && !trcm.isAdmin(u)) throw Object.assign(new Error('Nur für Admins'), {status: 403});
+      if (u.id !== 0 && !roles.isAdmin(u)) throw Object.assign(new Error('Nur für Admins'), {status: 403});
       const b = m === 'GET' ? {} : await body(req);
       if (p === '/api/admin/research/run' && m === 'POST') { limit(req, 3, 'research'); research.run(true).catch(() => {}); return send(res, 202, {started: true, hint: 'Der Lauf dauert etwa eine Minute; danach /api/research abrufen.'}); }   // im Hintergrund, sonst läuft der Proxy in ein Zeitlimit
       else if (p === '/api/admin/research/note' && m === 'POST') research.addNote(u, b.day, String(b.cls || ''), String(b.sym || '').toUpperCase(), b.note, b.action, b.score);
@@ -201,10 +201,10 @@ async function api(req, res, url) {
     if (p.startsWith('/api/admin/homm')) {
       const u = requireUser(req), b = m === 'GET' || m === 'DELETE' ? {} : await body(req), id = Number(p.split('/')[4]);
       if (p === '/api/admin/homm' && m === 'POST') { limit(req); homm.add(u, b); }
-      else if (p === '/api/admin/homm/sync' && m === 'POST') { if (!trcm.isAdmin(u)) throw Object.assign(new Error('Nur für Admins'), {status: 403}); limit(req, 5, 'hommsync'); await homm.sync(u); }
+      else if (p === '/api/admin/homm/sync' && m === 'POST') { if (!roles.isAdmin(u)) throw Object.assign(new Error('Nur für Admins'), {status: 403}); limit(req, 5, 'hommsync'); await homm.sync(u); }
       else if (/^\/api\/admin\/homm\/\d+$/.test(p) && m === 'PATCH') homm.update(u, id, b);
       else if (/^\/api\/admin\/homm\/\d+$/.test(p) && m === 'DELETE') homm.remove(u, id);
-      else if (!trcm.isAdmin(u)) throw Object.assign(new Error('Nur für Admins'), {status: 403});
+      else if (!roles.isAdmin(u)) throw Object.assign(new Error('Nur für Admins'), {status: 403});
       else return send(res, 404, {error: 'Unbekannte Route'});
       return send(res, 200, homm.view(u, 40));
     }
@@ -214,20 +214,6 @@ async function api(req, res, url) {
     }
     if (p === '/api/leaderboard') { const u = auth.currentUser(req); return send(res, 200, {rows: leaderboard(u && u.id)}); }
     if (p.startsWith('/api/profile/')) { const pr = profile(Number(p.split('/').pop())); return pr ? send(res, 200, pr) : send(res, 404, {error: 'Nicht gefunden'}); }
-    // TRCM-Portfolio: Wertentwicklung öffentlich, Titel nur für Free-Homes-Mitglieder, Pflege nur für Admins
-    if (p === '/api/trcm' && m === 'GET') return send(res, 200, trcm.view(auth.currentUser(req)));
-    if (p === '/api/trcm/pin' && m === 'POST') { const u = requireUser(req); limit(req, 6, ':pin'); const b = await body(req); trcm.unlockWithPin(u, b.pin); return send(res, 200, trcm.view(u)); }
-    if (p.startsWith('/api/admin/trcm')) {
-      const u = requireUser(req), b = m === 'GET' || m === 'DELETE' ? {} : await body(req), id = Number(p.split('/')[5]);
-      if (p === '/api/admin/trcm' && m === 'PATCH') { if (b.pin != null) trcm.setPin(u, b.pin); else trcm.updateMeta(u, b); }
-      else if (p === '/api/admin/trcm/holdings' && m === 'POST') { limit(req); await trcm.addHolding(u, b); heldCache.t = 0; }
-      else if (/^\/api\/admin\/trcm\/holdings\/\d+$/.test(p) && m === 'PATCH') trcm.updateHolding(u, id, b);
-      else if (/^\/api\/admin\/trcm\/holdings\/\d+$/.test(p) && m === 'DELETE') trcm.deleteHolding(u, id);
-      else if (/^\/api\/admin\/trcm\/holdings\/\d+\/close$/.test(p) && m === 'POST') trcm.closeHolding(u, id, b);
-      else if (!trcm.isAdmin(u)) throw Object.assign(new Error('Nur für Admins'), {status: 403});
-      else return send(res, 404, {error: 'Unbekannte Route'});
-      return send(res, 200, trcm.view(u));
-    }
     if (p === '/api/funds' && m === 'GET') return send(res, 200, {funds: funds.list()});
     if (p === '/api/arenas/league') { const u = auth.currentUser(req); return send(res, 200, {league: arenas.leagueView(u && u.id)}); }
     if (/^\/api\/arenas\/by\/[\w-]+$/.test(p) && m === 'GET') return send(res, 200, arenas.detail(p.split('/').pop(), auth.currentUser(req)));
@@ -409,8 +395,8 @@ function held() {
 
 async function start() {
   market.setHeldProvider(held);
-  // TRCM- und Großinvestoren-Titel: Kurse holen, aber die Marktliste nicht damit füllen
-  market.setPrivateProvider(() => new Set([...trcm.symbols(), ...gurus.symbols()]));
+  // Großinvestoren-Titel: Kurse holen, aber die Marktliste nicht damit füllen
+  market.setPrivateProvider(() => new Set([...gurus.symbols()]));
   bots.seed();
   homm.seed();
   daybot.ensure();   // täglich ein neues Gründungsmitglied, das aus den Tagesnachrichten handelt

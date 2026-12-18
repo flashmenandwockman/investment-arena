@@ -3,11 +3,20 @@
 const config = require('./config');
 const market = require('./market');
 
-const DAY = 864e5, FEE_LEV = 0.0002, FEE_LEV_FX = 0.00005, FEE_SHORT = 0.0001;
+const DAY = 864e5;
+// Kosten wie bei echten Produkten, bewusst sichtbar gemacht:
+// - Finanzierung bei Hebelprodukten je Tag auf die Positionsgröße (0,02 % ≈ 7,3 % p. a.; Devisen 0,005 % ≈ 1,8 % p. a.)
+// - Leihgebühr beim Leerverkauf je Tag auf den Einsatz (0,01 % ≈ 3,7 % p. a.)
+// - Spread (halbe Geld-Brief-Spanne) beim Einstieg: Aktien/ETFs 0,05 %, Krypto 0,1 %, Devisen 0,01 % der Positionsgröße
+// - Optionen: Aufgeld von 3 % auf die faire Prämie (Geld-Brief-Spanne des Emittenten); der Zeitwert verfällt täglich (Black-Scholes)
+const FEE_LEV = 0.0002, FEE_LEV_FX = 0.00005, FEE_SHORT = 0.0001;
+const SPREAD = {stock: 0.0005, crypto: 0.001, fx: 0.0001, option: 0.03};
+const COSTS = {feeLev: FEE_LEV, feeLevFx: FEE_LEV_FX, feeShort: FEE_SHORT, spread: SPREAD};
 const LEVS = {easy: [2, 3, 5], pro: [2, 5, 10, 20]};
 // Devisen: hohe Hebel wie im echten Forex-Handel (EU-Privatanleger 30×, Profis 100× und mehr), geringere Finanzierungskosten
 const LEVS_FX = {easy: [10, 20, 30], pro: [30, 50, 100, 200]};
 const isFx = sym => (market.INSTRUMENTS[sym] || {}).g === 'fx';
+const spreadOf = (sym, kind) => { const g = (market.INSTRUMENTS[sym] || {}).g; return kind === 'option' ? SPREAD.option : g === 'fx' ? SPREAD.fx : g === 'crypto' ? SPREAD.crypto : SPREAD.stock; };
 const levsFor = (mode, sym) => (isFx(sym) ? LEVS_FX : LEVS)[mode === 'pro' ? 'pro' : 'easy'];
 const TENORS = [21, 63, 126];
 const BADGES = ['first', 'short', 'stop', 'lev', 'opt', 'crypto', 'profit', 'streak', 'fund', 'manager'];
@@ -37,12 +46,16 @@ const px = (sym, at = 'now') => { const q = market.get()[sym]; return q ? (at ==
 const toEur = (v, sym) => { const q = market.get()[sym]; return q && q.cur === 'USD' ? v / market.fx() : v; };
 
 /* ---------- Bewertung ---------- */
-const feesOf = p => {
-  const d = Math.max(0, (Date.now() - p.openedTs) / DAY);
-  if (p.kind === 'lev') return p.stake * p.lev * (isFx(p.sym) ? FEE_LEV_FX : FEE_LEV) * d;
-  if (p.kind === 'stock' && p.dir < 0) return p.stake * FEE_SHORT * d;
-  return 0;
-};
+// Laufende Kosten je Tag in Euro (Finanzierung bzw. Leihgebühr); Optionen haben keine laufende Gebühr, aber Zeitwertverlust
+const feeDay = p => p.kind === 'lev' ? p.stake * p.lev * (isFx(p.sym) ? FEE_LEV_FX : FEE_LEV) : p.kind === 'stock' && p.dir < 0 ? p.stake * FEE_SHORT : 0;
+const feesOf = p => feeDay(p) * Math.max(0, (Date.now() - p.openedTs) / DAY);
+// Zeitwertverlust einer Option je Tag in Euro (Wert heute minus Wert morgen bei unverändertem Kurs)
+function thetaDay(p) {
+  if (p.kind !== 'option') return 0;
+  const P = px(p.sym); if (P == null) return 0;
+  const T = Math.max(0, (p.expiryTs - Date.now()) / DAY) / 365, v = vol(p.sym);
+  return Math.max(0, p.units * toEur(bs(P, p.strike, T, v, p.opt) - bs(P, p.strike, Math.max(0, T - 1 / 365), v, p.opt), p.sym));
+}
 function value(p, at = 'now', navOf) {
   if (at === 'prev' && Date.now() - p.openedTs < DAY) return p.stake;
   if (p.kind === 'fund') { const nav = navOf ? navOf(p.fundId, at) : null; return nav ? p.units * nav : p.stake; }
@@ -76,19 +89,22 @@ function open(st, o, navOf, opts = {}) {
   if (amt > wallet.cash + 0.01) throw new Error('Nicht genug verfügbares Spielgeld');
   const kind = ['stock', 'lev', 'option'].includes(o.kind) ? o.kind : 'stock';
   if (kind === 'option' && mode !== 'pro') throw new Error('Optionen gibt es im Profi-Modus');
-  const p = {id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), sym, dir, kind, stake: amt, entry: P, openedTs: Date.now()};
+  const p = {id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), sym, dir, kind, stake: amt, entry: P, mid: P, openedTs: Date.now()};
   if (kind === 'lev') {
     const lev = Number(o.lev); if (!levsFor(mode, sym).includes(lev)) throw new Error('Ungültiger Hebel');
-    p.lev = lev; p.units = amt * lev / toEur(P, sym); p.ko = P * (1 - dir / lev); award(st, 'lev', 20, events);
+    const sp = spreadOf(sym, kind); p.entry = P * (1 + dir * sp); p.spread = amt * lev * sp;   // Einstieg zum Brief- bzw. Geldkurs
+    p.lev = lev; p.units = amt * lev / toEur(p.entry, sym); p.ko = p.entry * (1 - dir / lev); award(st, 'lev', 20, events);
   } else if (kind === 'option') {
     const tenor = TENORS.includes(Number(o.tenor)) ? Number(o.tenor) : 63, mny = [0, .05, .1].includes(Number(o.mny)) ? Number(o.mny) : 0;
     p.opt = dir > 0 ? 'call' : 'put'; p.strike = roundK(dir > 0 ? P * (1 + mny) : P * (1 - mny));
     p.expiryTs = Date.now() + tenor / 252 * 365 * DAY;
     if (cp && o.strike > 0 && o.expiryTs > Date.now()) { p.strike = o.strike; p.expiryTs = o.expiryTs; }   // gleiche Option wie das Vorbild
     const prem = bs(P, p.strike, (p.expiryTs - Date.now()) / DAY / 365, vol(sym), p.opt); if (!(prem > 0)) throw new Error('Option nicht handelbar');
-    p.units = amt / toEur(prem, sym); award(st, 'opt', 25, events);
+    p.prem = prem * (1 + SPREAD.option); p.units = amt / toEur(p.prem, sym); p.spread = amt - p.units * toEur(prem, sym);   // Aufgeld des Emittenten
+    award(st, 'opt', 25, events);
   } else {
-    p.units = amt / toEur(P, sym);
+    const sp = spreadOf(sym, kind); p.entry = P * (1 + dir * sp); p.spread = amt * sp;
+    p.units = amt / toEur(p.entry, sym);
   }
   // Stop-Loss und Kursziel in Prozent vom Einstieg (Stop 0,5–50 %, Ziel 0,5–500 %), gemessen am Kurs des Basiswerts
   const sl = Math.round(Number(o.sl) * 1e4) / 1e4, tp = Math.round(Number(o.tp) * 1e4) / 1e4;
@@ -191,4 +207,4 @@ function check(st, navOf) {
   return events;
 }
 
-module.exports = {placeLimit, cancelLimit, checkOrders, fresh, copyOf, open, close, check, value, equity, label, vol, bs, roundK, feesOf, BADGES, LEVS, LEVS_FX, levsFor, DAY};
+module.exports = {placeLimit, cancelLimit, checkOrders, fresh, copyOf, open, close, check, value, equity, label, vol, bs, roundK, feesOf, feeDay, thetaDay, spreadOf, COSTS, BADGES, LEVS, LEVS_FX, levsFor, DAY};

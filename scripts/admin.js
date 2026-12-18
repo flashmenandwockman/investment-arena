@@ -1,4 +1,4 @@
-// Admin-Rechte vergeben oder entziehen (für die Pflege des TRCM-Portfolios)
+// Admin-Rechte vergeben oder entziehen (Pflege von Postings, Talenten und Recherche)
 //   node scripts/admin.js list
 //   node scripts/admin.js grant  name@beispiel.de
 //   node scripts/admin.js revoke name@beispiel.de
