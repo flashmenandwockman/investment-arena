@@ -40,7 +40,7 @@ Die App hat fünf Bereiche im Menü unten:
 | **Märkte** | Depotwert, Florians Erklärungen, Suche, Aktuell (Nachrichten mit Marktwirkung und der Beitrag von Florian Homm aus Free Homes), Kurse in der Übersicht (3 Aktien, 2 Rohstoffe, 2 ETFs, 2 Devisen, 2 Kryptowerte) oder als volle Liste, Chancen des Tages (fünf Slider), Smart-Money-Radar, Fair-Play-Hinweis |
 | **Depot** | Kopierte Anleger, offene Positionen, Verlauf, Zurücksetzen |
 | **Entdecken** | Anleger kopieren, Großinvestoren, Community-Fonds |
-| **Arena** | Drei Reiter: Global (Preise, Profil, Rangliste), Meine Arenen (private Arenen, Gruppen-Liga), Talente (Scouting & Talents) |
+| **Arena** | Drei Reiter: Rangliste (Monatswertung, Profil), Meine Arenen (private Arenen, Gruppen-Liga), Talente (Scouting & Talents) |
 | **Lernen** | 14 Lektionen von Florian Homm |
 
 ---
@@ -94,7 +94,7 @@ Die App hat fünf Bereiche im Menü unten:
 *Options-Flow, Dark Pool und Kongress-Trades (z. B. Unusual Whales) sind nicht enthalten: Die Anzeige in einer öffentlichen App braucht dort eine Enterprise-Lizenz (ab etwa 625–750 $ im Monat).*
 
 ### Chancen des Tages (Discovery Engine)
-Jeden Abend nach US-Börsenschluss scannt die Arena fünf Anlageklassen und zeigt je Klasse einen Slider mit den auffälligsten Kandidaten: US-Aktien (Tagesverlierer über den ganzen Markt mit Liquiditätsfilter und Fundamentaldaten), deutsche Aktien (DAX bis Nebenwerte), ETFs, Rohstoffe und Devisen. Jeder Kandidat bekommt 0 bis 100 Punkte, eine Risikoklasse (niedrig, mittel, hoch, spekulativ), „Warum auffällig“ und „Was Sie daraus machen können“. Darüber die Trends je Bereich (Halbleiter, Energie, Anleihen …). Die Tracking Engine verfolgt jeden Kandidaten ab Entdeckung und zeigt die Bilanz mit Trefferquote. Admins können eine Einordnung ergänzen.
+Jeden Abend nach US-Börsenschluss scannt die Arena sechs Anlageklassen und zeigt je Klasse einen Slider mit den auffälligsten Kandidaten: US-Aktien (Tagesverlierer über den ganzen Markt mit Liquiditätsfilter und Fundamentaldaten), deutsche Aktien (DAX bis Nebenwerte), ETFs, Rohstoffe und Devisen. Jeder Kandidat bekommt 0 bis 100 Punkte, eine Risikoklasse (niedrig, mittel, hoch, spekulativ), „Warum auffällig“ und „Was Sie daraus machen können“. Darüber die Trends je Bereich (Halbleiter, Energie, Anleihen …). Die Tracking Engine verfolgt jeden Kandidaten ab Entdeckung und zeigt die Bilanz mit Trefferquote. Admins können eine Einordnung ergänzen.
 
 ### Smart-Money-Radar
 Die auffälligsten Signale des Tages als Karten, vorne die größte Bewegung der Großinvestoren:
@@ -162,15 +162,9 @@ Warren Buffett, Bill Ackman, Ray Dalio, Stanley Druckenmiller, David Tepper, Car
 
 ## 8. Arena
 
-### Global
-- **Preise des Monats** (Wertung nach Kalendermonat, Countdown bis Monatsende):
-
-  | Preis | Gewinn |
-  |---|---|
-  | 🏆 Monatssieger, höchste Rendite im Monat | Short-Selling-Kurs (Wert 1.100 €) |
-  | 🥈 Platz 2 und 3 | Abo Homm Long Short Börsenbrief (Wert 99 €) |
-  | 🔥 Dranbleiben, Verlosung unter allen mit mindestens 10 Handelstagen im Monat | Free-Homes-Abo (Wert 9,90 €) |
-  | 🤝 Partner & Sponsoren | weitere Preise folgen |
+### Rangliste
+- **Monatswertung** nach Kalendermonat mit Countdown bis Monatsende. Preise sind vorerst zurückgestellt; sobald sie ausgelobt werden, braucht es Teilnahmebedingungen.
+  Ursprünglich geplant (zurückgestellt): Short-Selling-Kurs für den Monatssieger, Börsenbrief-Abo für Platz 2 und 3, Free-Homes-Abo als Verlosung, Partnerpreise.
 
 - **Mein Profil:** Level, XP, Aktivitätsserie, Abzeichen.
 - **Rangliste:** Monat, Heute, Woche, Depotwert. Tippen öffnet das Trader-Profil mit Depotwert, Kennzahlen, aufklappbaren Positionen, „Kopieren“ und „Folgen“.
@@ -266,9 +260,9 @@ Das Besondere der Arena: Die besten Investoren und Gruppen können sich beim **A
 |---|---|
 | **Free Homes** | Login, Zugang zu den Postings von Florian Homm im Radar, Voraussetzung für die Talent-Wertung, Preis (Free-Homes-Abo) |
 | **Homm Long Short Börsenbrief** | Verweis an jedem Posting von Florian Homm, Preis (Abo), Hintergründe und Analysen |
-| **Short-Selling-Kurs / Long & Short Workshop** | Hauptpreis des Monats |
+| **Short-Selling-Kurs / Long & Short Workshop** | Vertiefung (Preise vorerst zurückgestellt) |
 | **Analystenteam von Florian Homm** | Scouting & Talents, Pitch-Day |
-| **Partner und Sponsoren** | zusätzliche Preise (in Vorbereitung) |
+| **Partner und Sponsoren** | Partnerangebote (in Vorbereitung) |
 
 ---
 
@@ -299,7 +293,6 @@ Das Besondere der Arena: Die besten Investoren und Gruppen können sich beim **A
 - [ ] Free-Homes-Login freischalten (Zugang bei Free Homes einrichten lassen)
 - [ ] Zugang zu den Postings von Florian Homm bei Free Homes einrichten (fester Schlüssel oder Lesekonto mit Direct Access Grants)
 - [ ] Datensicherung der Datenbank einrichten
-- [ ] Teilnahmebedingungen für die Preise festlegen (Aufteilung, Verlosung, Partnerpreise)
 
 ## 16. Ideen für später
 

@@ -128,12 +128,6 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:10p
 .empty{padding:28px 16px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:16px}
 
 /* Arena / community */
-.prize .win .val{display:inline-block;margin-top:4px;font-size:11.5px;font-weight:600;color:var(--muted)}
-.prize.partner{background:none;border-style:dashed}
-.prizes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.prize{padding:14px;border-radius:16px;background:linear-gradient(160deg,#141f3d,#0c1329);border:1px solid var(--line-gold)}
-.prize .ic{font-size:20px} .prize b{display:block;font-size:14px;margin-top:6px} .prize small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
-.prize .win{margin-top:8px;font-size:12px;color:var(--gold-p);font-weight:600}
 .me{display:flex;gap:12px;align-items:center}
 .av{width:44px;height:44px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:700;font-size:14px;color:#0b1224}
 .lvl{height:8px;border-radius:9px;background:rgba(255,255,255,.07);overflow:hidden;margin-top:8px} .lvl i{display:block;height:100%;background:var(--gold-grad)}
@@ -298,7 +292,6 @@ textarea.inp{height:auto;padding:12px 14px;line-height:1.4;resize:vertical}
 .pos{padding:18px} .pos-h small{display:block;margin-top:5px;line-height:1.5} .tag{margin-right:6px}
 .kv{gap:12px;margin:16px 0;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)} .kv small{margin-bottom:4px} .kv b{font-size:13.5px}
 .hist .h{padding:14px 2px;line-height:1.5}
-.prizes{gap:12px} .prize{padding:16px} .prize b{margin-top:10px} .prize small{margin-top:4px;line-height:1.45} .prize .win{margin-top:12px;line-height:1.4}
 .badges{gap:8px;margin-top:16px} .streak{gap:8px;margin-top:14px} .lvl{margin-top:10px}
 .lbr{padding:12px 14px;gap:12px} .lbr .nm small,.lbr .vv small{display:block;margin-top:2px}
 .hd{padding:14px 4px;gap:6px 12px} .hd .w{margin:4px 0 2px}
@@ -552,7 +545,7 @@ header.top{margin:0 -16px 10px;padding:16px 16px 14px;background:rgba(5,7,15,.92
 .rc .l2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .rc.tr{width:230px;background:linear-gradient(160deg,#121b33,#0b1024)} .rc.tr .big{font-size:22px;font-weight:600;font-family:var(--serif)}
 .rsd .score{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;margin:10px 0 4px} .rsd .score .n{font-family:var(--serif);font-size:34px;line-height:1} .rsd .score .t{height:8px;border-radius:6px;background:rgba(255,255,255,.07);overflow:hidden} .rsd .score .t i{display:block;height:100%;background:var(--gold-grad)}
-.rsd .parts{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin:10px 0;font-size:12.5px} .rsd .parts div{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:5px 0} .rsd .parts span:last-child{color:var(--gold-p);font-weight:600}
+.rsd .parts{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin:10px 0;font-size:12.5px} .rsd .parts div{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:5px 0} .rsd .parts span:last-child{color:var(--gold-p);font-weight:600;white-space:nowrap;margin-left:8px}
 .rsd .box{margin-top:14px;padding:14px;border-radius:16px;background:var(--card);border:1px solid var(--line)} .rsd .box h4{margin:0 0 6px;font-size:14px} .rsd .box p{margin:0;font-size:14px;line-height:1.55}
 .rsd .box.act{border-color:var(--line-gold);background:rgba(198,164,108,.06)} .rsd .box.note{border-color:var(--gold)}
 .tagrisk{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:7px;border:1px solid var(--line);color:var(--muted)}
@@ -626,6 +619,12 @@ main{animation:pagein .28s ease-out} @keyframes pagein{from{opacity:0;transform:
 .bbbox .kick{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--gold-l)} .bbbox b{display:block;font-size:15px;margin-top:6px} .bbbox p{margin:6px 0 0;font-size:13px;line-height:1.5;color:var(--muted)}
 .bbbox a{display:inline-block;margin-top:10px;font-size:13.5px;font-weight:600;color:var(--gold-p)}
 .hadm{padding:10px 0;border-top:1px solid var(--line);font-size:13px;display:flex;gap:10px;align-items:flex-start} .hadm span{flex:1;min-width:0} .hadm small{display:block;color:var(--muted);font-size:11.5px} .hadm button{font-size:12px;padding:5px 9px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--text)}
+.guide{margin:0 0 14px;padding:16px;border-radius:18px;background:linear-gradient(160deg,#141f3d,#0c1329);border:1px solid var(--line-gold)}
+.guide h4{margin:14px 0 6px;font-size:14px} .guide ol{margin:0;padding-left:20px;font-size:13.5px;line-height:1.55;color:var(--muted)} .guide ol li{margin:4px 0} .guide ol b{color:var(--text)}
+.guide .legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:12px;color:var(--muted)} .guide .legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.guide .coach.mini{margin:0}
+.rsd .parts div small{display:block;color:var(--muted);font-size:11px;font-weight:400;letter-spacing:0;text-transform:none;line-height:1.35;margin-top:2px}
+.rsd .how{margin-top:14px;padding:14px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.02)} .rsd .how h4{margin:0 0 6px;font-size:13.5px} .rsd .how ol{margin:0;padding-left:18px;font-size:13px;line-height:1.5;color:var(--muted)}
 .gl{all:unset;cursor:help;border-bottom:1px dotted var(--gold-l);color:inherit}
 .gl:hover{color:var(--gold-p)}
 .glist{display:flex;flex-direction:column;gap:6px} .glist details{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:0 14px}
@@ -720,6 +719,19 @@ main{animation:pagein .28s ease-out} @keyframes pagein{from{opacity:0;transform:
     <div class="list" id="market"></div>
     <div class="sec-h"><h2>Chancen des Tages</h2><button class="link" id="rsTrackBtn" style="font-size:12.5px;text-decoration:none">Bilanz ›</button></div>
     <p class="muted" style="margin:0 0 10px;font-size:13px;line-height:1.5" id="rsIntro"></p>
+    <div class="guide" id="rsGuide">
+      <div class="coach mini"><img alt="Florian Homm" src="/img/florian-homm.jpg"><div style="flex:1;min-width:0"><div class="who">Florian erklärt <span class="wave"><i></i><i></i><i></i><i></i></span></div><p data-tipkey="chancen"></p></div><button class="say" data-saykey="chancen" aria-label="Tipp anhören"><svg class="pl" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><svg class="pz" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button></div>
+      <h4>So lesen Sie eine Chance</h4>
+      <ol>
+        <li><b>Punkte 0–100</b> ordnen die Kandidaten nach Auffälligkeit und Qualität. Sie sind eine Rangfolge, keine Renditeprognose.</li>
+        <li><b>Risiko</b> steht an jeder Karte: <span class="tagrisk niedrig">niedrig</span> stabile Firma, <span class="tagrisk">mittel</span> schwankt stärker, <span class="tagrisk hoch">hoch</span> oder <span class="tagrisk spekulativ">spekulativ</span> nur mit kleiner Position.</li>
+        <li><b>Warum auffällig</b> nennt die Fakten, <b>Was Sie daraus machen können</b> die Richtung: Long, Short oder abwarten. Unterstrichene Begriffe erklärt das Glossar.</li>
+        <li><b>Handeln</b> öffnet den Titel mit Spielgeld. Faustregel: höchstens 5 % des Depots, Stop-Loss setzen, Begründung notieren.</li>
+        <li><b>Bilanz</b> zeigt, wie sich alle bisherigen Kandidaten seit ihrer Entdeckung entwickelt haben, Fehlgriffe eingeschlossen.</li>
+      </ol>
+      <div class="legend"><span><i style="background:#3ccf91"></i>Risiko niedrig</span><span><i style="background:var(--gold-p)"></i>mittel</span><span><i style="background:#ff6b6b"></i>hoch, spekulativ</span><span>· neu = heute entdeckt</span></div>
+      <button class="btn2" id="rsGuideOk" style="margin-top:12px;height:40px">Verstanden, Leitfaden ausblenden</button>
+    </div>
     <div id="research"></div>
     <div class="sec-h"><h2>Smart-Money-Radar</h2><button class="link" id="smOpen" style="font-size:12.5px;text-decoration:none">Alle Meldungen ›</button></div>
     <div class="radar" id="radar"></div>
@@ -745,7 +757,7 @@ main{animation:pagein .28s ease-out} @keyframes pagein{from{opacity:0;transform:
 
   <!-- ARENA / COMMUNITY -->
   <main id="tab-arena" hidden>
-    <div class="seg3" id="arenaSeg"><button data-aseg="global" class="on">Global</button><button data-aseg="mine">Meine Arenen</button><button data-aseg="talents">Talente</button></div>
+    <div class="seg3" id="arenaSeg"><button data-aseg="global" class="on">Rangliste</button><button data-aseg="mine">Meine Arenen</button><button data-aseg="talents">Talente</button></div>
 
     <section id="arMine" hidden>
       <div class="sec-h"><h2>Meine Arenen</h2><span class="muted num" style="font-size:12px" id="myArCount"></span></div>
@@ -781,14 +793,12 @@ main{animation:pagein .28s ease-out} @keyframes pagein{from{opacity:0;transform:
     </section>
 
     <section id="arGlobal">
-    <div class="sec-h"><h2>Preise des Monats</h2><span class="muted" style="font-size:12px" id="countdown"></span></div>
-    <div class="prizes">
-      <div class="prize"><div class="ic">🏆</div><b>Monatssieger</b><small>Höchste Rendite im Monat, long oder short</small><div class="win">Short-Selling-Kurs<br><span class="val">Wert 1.100 €</span></div></div>
-      <div class="prize"><div class="ic">🥈</div><b>Platz 2 und 3</b><small>Monatswertung</small><div class="win">Abo Homm Long Short Börsenbrief<br><span class="val">Wert 99 €</span></div></div>
-      <div class="prize"><div class="ic">🔥</div><b>Dranbleiben</b><small>Verlosung unter allen, die an mindestens 10 Tagen im Monat gehandelt haben</small><div class="win">Free-Homes-Abo<br><span class="val">Wert 9,90 €</span></div></div>
-      <div class="prize partner"><div class="ic">🤝</div><b>Partner &amp; Sponsoren</b><small>Weitere Preise unserer Partner folgen.</small><div class="win">Bald mehr</div></div>
-    </div>
-    <p class="fine" style="text-align:left">Gewertet wird die Rendite im Kalendermonat. Teilnahme kostenlos und ohne Kaufzwang, Teilnahmebedingungen folgen.</p>
+    <div class="sec-h"><h2>Rangliste</h2><span class="muted num" style="font-size:12px" id="countdown"></span></div>
+    <p class="sec-sub">Gewertet wird die Rendite im Kalendermonat, long oder short, im Hauptdepot. Gäste ohne Trade erscheinen erst mit der ersten Order.</p>
+    <div class="card" id="lbMine" style="margin-bottom:12px" hidden></div>
+    <div class="chips" id="lbTabs"></div>
+    <div class="lb" id="leaderboard"></div>
+    <p class="fine">Tippen Sie auf einen Trader, um sein Profil zu sehen. Gründungsmitglieder sind Beispiel-Profile, die täglich handeln.</p>
 
     <div class="sec-h"><h2>Mein Profil</h2></div>
     <div class="card">
@@ -799,11 +809,6 @@ main{animation:pagein .28s ease-out} @keyframes pagein{from{opacity:0;transform:
       <div class="streak" id="streak"></div>
       <div class="badges" id="badges"></div>
     </div>
-
-    <div class="sec-h"><h2>Rangliste</h2></div>
-    <div class="chips" id="lbTabs"></div>
-    <div class="lb" id="leaderboard"></div>
-    <p class="fine">Tippen Sie auf einen Trader, um sein Profil zu sehen. Mit „Beispiel“ markierte Trader sind Demo-Profile.</p>
     </section>
   </main>
 
@@ -1277,11 +1282,12 @@ const TIPS = {
   short:'Short heißt: Sie setzen auf fallende Kurse. Sie verkaufen etwas, das Sie sich geliehen haben, und kaufen es später hoffentlich billiger zurück. Vorsicht: Steigt der Kurs, ist Ihr Verlust theoretisch unbegrenzt.',
   stock:'Direkt investiert: kein Hebel, kein Verfallstag. Klingt langweilig – aber so überlebt man an der Börse. Beim Short leihen Sie sich den Wert und zahlen dafür eine kleine Leihgebühr.',
   crypto:'Krypto handelt rund um die Uhr und schwankt oft fünfmal so stark wie eine Aktie. Das macht Spaß, solange die Position klein ist. Setzen Sie hier nur, was Sie auch ganz verlieren könnten.',
-  lev:'Ein Hebel vervielfacht Gewinn und Verlust. Bei Hebel fünf reicht ein Minus von zwanzig Prozent, und Ihr Einsatz ist weg. Ein Hebel ist kein Turbo, sondern ein Messer. Und er kostet jeden Tag Finanzierungszinsen.',
+  lev:'Ein Hebel vervielfacht Gewinn und Verlust. Bei Hebel fünf reicht ein Minus von zwanzig Prozent, und Ihr Einsatz ist weg. Ein Hebel beschleunigt nicht nur Gewinne, er vervielfacht vor allem das Risiko. Und er kostet jeden Tag Finanzierungszinsen.',
   call:'Ein Call ist das Recht, zu einem festen Preis zu kaufen. Er gewinnt, wenn der Kurs deutlich über den Basispreis steigt. Mehr als die Prämie können Sie nicht verlieren – aber die Zeit arbeitet gegen Sie, jeden einzelnen Tag.',
   put:'Ein Put ist das Recht, zu einem festen Preis zu verkaufen. Er gewinnt, wenn der Kurs fällt. Profis nutzen Puts vor allem als Versicherung für ihr Depot. Ihr maximaler Verlust ist die gezahlte Prämie.',
   otm:'Je weiter aus dem Geld, desto billiger die Option – und desto unwahrscheinlicher, dass sie sich lohnt. Billig ist nicht dasselbe wie günstig.',
   size:'Setzen Sie nie mehr als fünf bis zehn Prozent Ihres Depots auf eine einzige Idee. Viele, die pleitegegangen sind, lagen gar nicht falsch. Sie waren nur zu groß positioniert.',
+  chancen:'Die Chancen des Tages sind keine Kauftipps, sondern Fundstellen. Jeden Abend suchen wir in sechs Anlageklassen, was auffällig gelaufen ist, und ordnen es ein. Lesen Sie erst, warum ein Titel auffällt, dann, was man daraus machen kann. Und wenn Sie handeln: kleine Position, Stop-Loss, Begründung notieren. Ob die Auswahl taugt, sehen Sie in der Bilanz.',
   costs:'Jedes Produkt hat einen Preis, auch wenn er nirgends als Rechnung auftaucht. Erstens der Spread: Sie kaufen immer etwas teurer und verkaufen etwas billiger als der Mittelkurs. Zweitens die Finanzierung: Ein Hebelprodukt kostet jeden Tag Zinsen auf die gesamte Positionsgröße, in der Arena rund sieben Prozent im Jahr. Wer mit Hebel zehn ein halbes Jahr wartet, hat ein Drittel seines Einsatzes allein an Kosten verloren. Drittens der Zeitwert: Eine Option verliert jeden Tag an Wert, auch wenn der Kurs stillsteht, und das Aufgeld des Emittenten ist sofort weg. In der Arena sehen Sie all das vor jedem Klick. Im echten Leben versteckt es sich im Kleingedruckten. Hebel und Optionen sind Werkzeuge für kurze, klare Ideen, nicht zum Liegenlassen.',
   forex:'Devisen sind der größte Markt der Welt: Jeden Tag werden Billionen gehandelt, rund um die Uhr. Die Kurse bewegen sich oft nur um Zehntelprozent, deshalb gibt es hier Hebel von dreißig bis zweihundert. Bei Hebel zweihundert reicht ein halbes Prozent gegen Sie, und der Einsatz ist weg. Profis handeln Devisen mit kleinen Positionen, engem Stop und einer klaren Meinung zu Zinsen und Notenbanken. Für Privatanleger in der EU sind dreißig erlaubt, mehr bekommen nur Profis. Üben Sie hier, was Sie dort nie ohne Plan tun sollten.',
   stop:'Ein Stop-Loss ist Ihre Notbremse. Legen Sie fest, wie viel Sie verlieren wollen, bevor Sie kaufen – nicht danach, wenn die Gefühle mitreden.',
@@ -1306,7 +1312,7 @@ const TIPS = {
   arena:'Hier treten Sie gegen die Community an. Wichtig: Gewinnen kann man long wie short. Der Markt muss nicht steigen, damit Sie vorne liegen.',
   profile:'Schauen Sie ruhig, was die Besten halten. Aber kopieren Sie nie blind. Verstehen Sie zuerst, warum jemand eine Position hat.'
 };
-const LESSONS = [['long','Long: auf steigende Kurse setzen'],['short','Short: auf fallende Kurse setzen'],['lev','Hebel: Turbo oder Messer?'],['call','Call-Option: das Recht zu kaufen'],['put','Put-Option: die Versicherung'],['stop','Stop-Loss: die Notbremse'],['size','Positionsgröße: der unterschätzte Hebel'],['crypto','Krypto: 24 Stunden, 7 Tage'],['insider','Insider-Trades richtig lesen'],['analyst','Analysten-Konsens: Warum Einigkeit gefährlich ist'],['earnings','Quartalszahlen: der Moment der Wahrheit'],['volume','Ungewöhnliches Volumen erkennen'],['forex','Devisen: der größte Markt der Welt, Hebel bis 200×'],['costs','Kosten: Spread, Finanzierung, Zeitwert'],['fundCreate','Eigenen Fonds bauen: Streuung und Gewichtung']];
+const LESSONS = [['long','Long: auf steigende Kurse setzen'],['short','Short: auf fallende Kurse setzen'],['lev','Hebel: Chance und Risiko im Vielfachen'],['call','Call-Option: das Recht zu kaufen'],['put','Put-Option: die Versicherung'],['stop','Stop-Loss: die Notbremse'],['size','Positionsgröße: der unterschätzte Hebel'],['crypto','Krypto: 24 Stunden, 7 Tage'],['insider','Insider-Trades richtig lesen'],['analyst','Analysten-Konsens: Warum Einigkeit gefährlich ist'],['earnings','Quartalszahlen: der Moment der Wahrheit'],['volume','Ungewöhnliches Volumen erkennen'],['forex','Devisen: der größte Markt der Welt, Hebel bis 200×'],['costs','Kosten: Spread, Finanzierung, Zeitwert'],['fundCreate','Eigenen Fonds bauen: Streuung und Gewichtung']];
 
 // Free Homes Academy: 9 Module mit den Lektions-Einleitungen („Was Sie in dieser Lektion erwartet“)
 const ACADEMY = [
@@ -1482,12 +1488,13 @@ const RSN={us:'US-Aktien',de:'Deutsche Aktien',etf:'ETFs',cmd:'Rohstoffe',fx:'De
 const pctS=(v,d=1)=>v==null?'–':(v>0?'+':v<0?'−':'')+nf(Math.abs(v),d)+NB+'%';
 function rsCard(x){
   const c=x.cls, d=x.metrics||{};
-  return `<button class="rc rs ${x.risk==='niedrig'?'green':x.risk==='spekulativ'?'red':''}" data-rs="${esc(c)}:${esc(x.sym)}"><span class="kick">${esc(RSN[c])}${x.isNew?' · neu':''}</span><b>${esc(x.name)}<span class="sc">${x.score} P.</span></b><small class="l2">${esc(x.why)}</small><small class="l2" style="color:var(--text)">${esc((x.noteAction||x.action).split(/(?<=\.)\s/)[0])}</small><span class="go" style="display:flex;justify-content:space-between;gap:8px"><span style="white-space:nowrap">${d.d1!=null?`<span class="${cls(d.d1)}">${pctS(d.d1)}</span> heute · `:''}Details ›</span>${x.tradable||META[x.sym]||x.cls==='us'||x.cls==='etf'?`<span data-rstrade="${esc(x.sym)}" style="white-space:nowrap">Handeln →</span>`:''}</span></button>`;
+  return `<button class="rc rs ${x.risk==='niedrig'?'green':x.risk==='spekulativ'?'red':''}" data-rs="${esc(c)}:${esc(x.sym)}"><span class="kick">${esc(RSN[c])}${x.isNew?' · neu':''}</span><b>${esc(x.name)}<span class="sc">${x.score} P.</span></b><span class="tagrisk ${esc(String(x.risk).split(' ')[0])}" style="align-self:flex-start">Risiko ${esc(x.risk)}</span><small class="l2">${esc(x.why)}</small><small class="l2" style="color:var(--text)">${esc((x.noteAction||x.action).split(/(?<=\.)\s/)[0])}</small><span class="go" style="display:flex;justify-content:space-between;gap:8px"><span style="white-space:nowrap">${d.d1!=null?`<span class="${cls(d.d1)}">${pctS(d.d1)}</span> heute · `:''}Details ›</span>${x.tradable||META[x.sym]||x.cls==='us'||x.cls==='etf'?`<span data-rstrade="${esc(x.sym)}" style="white-space:nowrap">Handeln →</span>`:''}</span></button>`;
 }
 function renderResearch(){
   if(!RS||!RS.classes){ $('#research').innerHTML=''; return; }
   const dayTxt=RS.day?new Date(RS.day+'T12:00:00').toLocaleDateString('de-DE',{weekday:'long',day:'2-digit',month:'2-digit'}):'';
-  $('#rsIntro').textContent=`Jeden Abend nach US-Börsenschluss: die auffälligsten Bewegungen in fünf Anlageklassen, bewertet von 0 bis 100 Punkten, mit Einordnung und dem, was Sie daraus machen können.${dayTxt?` Stand ${dayTxt}`:''}`;
+  $('#rsIntro').innerHTML=`Jeden Abend nach US-Börsenschluss: die auffälligsten Bewegungen in sechs Anlageklassen, bewertet von 0 bis 100 Punkten, mit Einordnung und dem, was Sie daraus machen können.${dayTxt?` Stand ${dayTxt}.`:''} <button class="link" id="rsGuideOpen" style="font-size:13px" ${ui.rsGuideOff?'':'hidden'}>Leitfaden anzeigen ›</button>`;
+  $('#rsGuide').hidden=!!ui.rsGuideOff;
   let h='';
   if(RS.trends&&RS.trends.length) h+=`<div class="rsg"><div class="grp"><span>Trends · Monat</span><span class="muted" style="font-size:11px;text-transform:none;letter-spacing:0;font-weight:500">Welche Bereiche laufen: Monatsrendite im Schnitt aller ETFs eines Bereichs</span></div><div class="radar">${RS.trends.slice(0,8).map(t=>`<button class="rc tr" data-rstrend="${esc(t.cat)}"><span class="kick">${esc(t.cat)}</span><span class="big ${cls(t.m1)}">${pctS(t.m1)}</span><small>${t.y1>=0?'im Jahr '+pctS(t.y1)+', ':''}${t.fromHigh<=-10?'deutlich unter dem Hoch ('+pctS(t.fromHigh)+')':'nahe am Hoch'}</small><span class="go">${t.m1<=-6&&t.y1>0?'Rücksetzer im Aufwärtstrend':t.m1<=-6?'Abwärtstrend':t.m1>=4?'Aufwärtstrend':'Seitwärts'} ›</span></button>`).join('')}</div></div>`;
   for(const c of ['us','de','etf','cmd','fx','crypto']){ const l=(RS.classes[c]||[]); if(!l.length) continue;
@@ -1499,6 +1506,9 @@ function rsFind(key){ const [c,sym]=key.split(':'); return (RS.classes[c]||[]).f
 function openResearch(key){
   const x=rsFind(key); if(!x) return; const d=x.metrics||{}, parts=x.parts||{};
   const PN={wachstum:'Wachstum',bilanz:'Bilanz',bewertung:'Bewertung',position:'Marktposition',ruecksetzer:'Rücksetzer',jahrestrend:'Jahrestrend',schwankung:'Schwankung',stabilisierung:'Stabilisierung'};
+  const PD={wachstum:'Umsatz und Gewinn legen zu',bilanz:'Marge, Eigenkapitalrendite, wenig Schulden',bewertung:'KGV im Verhältnis zu Wachstum und Branche',position:'Größe, Branche, Analystenurteil',ruecksetzer:'Abstand zum 52-Wochen-Hoch und Tagesverlust',jahrestrend:'Richtung der letzten zwölf Monate',schwankung:'Volatilität der letzten 30 Tage, weniger ist mehr',stabilisierung:'Erholung nach dem Rückgang'};
+  const RX={niedrig:'Solide Firma mit moderater Schwankung. Für den Einstieg in zwei bis drei Schritten geeignet.',mittel:'Schwankt deutlich stärker als der Markt. Position klein halten, Stop-Loss weiter setzen.',hoch:'Hohe Schwankung oder Verluste im Geschäft. Nur mit kleiner Position und engem Risikobudget.',spekulativ:'Kleiner Wert oder tief gefallen bei roten Zahlen. Kann sich vervielfachen oder wertlos werden.'};
+  const LBL={'Zum 52-W-Hoch':'52-wochen-hoch','Schwankung p. a.':'volatilitaet','Umsatzwachstum':'umsatzwachstum','Nettomarge':'nettomarge','Eigenkapitalrendite':'eigenkapitalrendite','KGV':'kgv','Schulden/Eigenkapital':'verschuldungsgrad','Marktwert':'marktkapitalisierung','Analysten':'analystenkonsens','Tagesumsatz':'volumen'};
   const PM={wachstum:25,bilanz:25,bewertung:20,position:15,ruecksetzer:15,jahrestrend:20,schwankung:20,stabilisierung:20};
   if(x.cls==='etf') PM.ruecksetzer=40;
   const rows=[['Kurs',x.price!=null?fmt(x.price,x.cur):'–'],['Heute',pctS(d.d1)],['Woche',pctS(d.w1)],['Monat',pctS(d.m1)],['3 Monate',pctS(d.m3)],['Jahr',pctS(d.y1)],['Zum 52-W-Hoch',pctS(d.fromHigh)],['Schwankung p. a.',d.vol30!=null?nf(d.vol30,0)+NB+'%':'–'],
@@ -1507,12 +1517,14 @@ function openResearch(key){
   const tradable=x.tradable||(!!META[x.sym])||(x.cls==='us'||x.cls==='etf');
   $('#rsBody').innerHTML=`<div class="rsd">
     <div class="score"><span class="n num">${x.score}</span><span class="t"><i style="width:${x.score}%"></i></span><span class="tagrisk ${esc(String(x.risk).split(' ')[0])}">${esc(x.risk)}</span></div>
-    <p class="fine" style="margin:0 0 6px">Punkte von 0 bis 100 als Rangfolge, keine Renditeprognose.${x.fundamentals===false?' Ohne Fundamentaldaten bewertet.':''}</p>
-    ${Object.keys(parts).length?`<div class="parts">${Object.entries(parts).map(([k,v])=>`<div><span>${PN[k]||k}</span><span>${v} / ${PM[k]||''}</span></div>`).join('')}</div>`:''}
-    <div class="kv" style="grid-template-columns:repeat(2,1fr)">${rows.map(([k,v])=>`<div><small>${esc(k)}</small><b class="num">${esc(String(v))}</b></div>`).join('')}</div>
+    <p class="fine" style="margin:0 0 6px">Punkte von 0 bis 100 als Rangfolge, keine Renditeprognose.${x.fundamentals===false?' Ohne Fundamentaldaten bewertet.':''} Risiko ${esc(x.risk)}: ${RX[String(x.risk).split(' ')[0]]||''}</p>
+    ${Object.keys(parts).length?`<p class="fine" style="margin:10px 0 4px;text-align:left">So setzen sich die Punkte zusammen:</p><div class="parts">${Object.entries(parts).map(([k,v])=>`<div><span>${PN[k]||k}<small>${PD[k]||''}</small></span><span>${v} / ${PM[k]||''}</span></div>`).join('')}</div>`:''}
+    <p class="fine" style="margin:12px 0 4px;text-align:left">Kennzahlen, unterstrichene erklärt das Glossar:</p>
+    <div class="kv" style="grid-template-columns:repeat(2,1fr)">${rows.map(([k,v])=>`<div><small>${LBL[k]?`<button class="gl" data-gl="${LBL[k]}" type="button">${esc(k)}</button>`:esc(k)}</small><b class="num">${esc(String(v))}</b></div>`).join('')}</div>
     <div class="box"><h4>Warum auffällig</h4><p>${gloss(x.why)}</p></div>
     <div class="box act"><h4>Was Sie daraus machen können</h4><p>${gloss(x.action)}</p></div>
     ${x.note||x.noteAction?`<div class="box note"><h4>Einordnung der Redaktion${x.noteBy?' · '+esc(x.noteBy):''}</h4><p>${esc(x.note||'')}${x.noteAction?'<br><b>'+esc(x.noteAction)+'</b>':''}</p></div>`:''}
+    <div class="how"><h4>So gehen Sie vor</h4><ol><li>Richtung festlegen: Long, Short oder abwarten. Die Einordnung oben ist ein Vorschlag, keine Empfehlung.</li><li>Einsatz begrenzen: höchstens 5 % des Depots, bei Risiko hoch oder spekulativ 1 bis 2 %.</li><li>Stop-Loss setzen, bevor Sie bestätigen. Ihre Begründung ins Feld „Ihre Begründung“ schreiben.</li><li>In der Bilanz verfolgen, ob der Kandidat läuft, und daraus lernen.</li></ol><p class="fine" style="margin:8px 0 0;text-align:left"><button class="link" data-lesson="size" style="font-size:12.5px">Lektion Positionsgröße ›</button> · <button class="link" data-lesson="stop" style="font-size:12.5px">Lektion Stop-Loss ›</button></p></div>
     ${x.related&&x.related.length?`<p class="fine" style="margin-top:12px">Betroffene Titel: ${x.related.map(r=>META[r]?`<button class="chip" data-sym="${esc(r)}" style="margin:2px 4px 2px 0">${esc(META[r].n)}</button>`:esc(r)).join(' ')}</p>`:''}
     ${tradable?`<button class="cta" data-rstrade="${esc(x.sym)}" style="margin-top:16px">Ansehen und handeln →</button>`:'<p class="fine" style="margin-top:16px">Dieser Titel ist in der Arena noch nicht handelbar. Handel für deutsche Nebenwerte und Terminkontrakte folgt mit dem lizenzierten Datenanbieter.</p>'}
     <p class="fine" style="margin-top:10px">Quellen: Yahoo Finance (Kurse, Tagesverlierer-Screening), Finnhub (Fundamentaldaten US), Stand ${RS.at?new Date(RS.at).toLocaleString('de-DE',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'–'}. Simulation zu Lernzwecken, keine Anlageberatung.</p>
@@ -1528,7 +1540,11 @@ function openTrack(){
   openSheet('#rsTrackSheet');
 }
 $('#rsTrackBtn').onclick=openTrack;
-$('#rsBody').addEventListener('click',async e=>{ const b=e.target.closest('[data-rstrade]'); if(!b) return; const sym=b.dataset.rstrade; closeSheets(); if(META[sym]) openTrade(sym); else addInstrument(sym); });
+$('#rsBody').addEventListener('click',async e=>{ const l=e.target.closest('[data-lesson]'); if(l){ openLesson(l.dataset.lesson); return; } const b=e.target.closest('[data-rstrade]'); if(!b) return; const sym=b.dataset.rstrade; closeSheets(); if(META[sym]) openTrade(sym); else addInstrument(sym); });
+const saveGuide=()=>{ try{ localStorage.setItem('arena.rsGuideOff', ui.rsGuideOff?'1':''); }catch(e){} };
+try{ ui.rsGuideOff=!!localStorage.getItem('arena.rsGuideOff'); }catch(e){}
+$('#rsGuideOk').onclick=()=>{ ui.rsGuideOff=true; saveGuide(); renderResearch(); };
+document.addEventListener('click',e=>{ if(e.target.id==='rsGuideOpen'){ ui.rsGuideOff=false; saveGuide(); renderResearch(); } });
 
 /* ---------- Postings von Florian Homm aus Free Homes ---------- */
 // Nicht-Mitglieder sehen nur, dass es ein Posting gibt, mit Datum und Titelbezug. Der Text kommt gar nicht erst vom Server; hier steht ein unscharfer Platzhalter.
@@ -1671,7 +1687,7 @@ function renderHeader(){
   $('#equityChg').innerHTML=`<span class="${cls(d)}">${sgn(d)} (${pct(d/START)})</span> <span class="muted">seit Start</span>`;
   $('#cash').textContent=eur(S.cash,0); $('#invested').textContent=eur(inv,0);
   $('#today').innerHTML=`<span class="${cls(td)}">${pct(td/Math.max(eq-td,1),1)}</span>`;
-  const r=ranked('mon'), ix=r.findIndex(x=>x.me); $('#myRank').textContent=ix>=0?ix+1:'–'; $('#nPlayers').textContent=r.length||'–';
+  const r=ranked('mon').filter(x=>x.me||x.trades>0||x.tot!==0), ix=r.findIndex(x=>x.me); $('#myRank').textContent=ix>=0?ix+1:'–'; $('#nPlayers').textContent=r.length||'–';
   // Im Arena-Depot: Platz in dieser Arena statt globaler Monatswertung
   const ba=ui.book&&MYA.arenas.find(a=>a.id===ui.book), rl=$('.rankline');
   if(ba&&ba.me){ $('#myRank').textContent=ba.me.rank; $('#nPlayers').textContent=ba.members; $('#rankLbl').textContent=ba.name; rl.dataset.arena=ba.slug; delete rl.dataset.go; }
@@ -1706,10 +1722,14 @@ function renderArena(){
   $('#streak').innerHTML=lastDays(5).map(d=>`<i class="${S.active[d]?'on':''}">${new Date(d).toLocaleDateString('de-DE',{weekday:'short'})}</i>`).join('');
   $('#badges').innerHTML=BADGES.map(([k,l])=>`<span class="bdg ${S.badges[k]?'on':''}">${l}</span>`).join('');
   const now=new Date(), end=new Date(now.getFullYear(), now.getMonth()+1, 1);
-  const h=Math.max(0,Math.round((end-now)/36e5)); $('#countdown').textContent=`noch ${Math.floor(h/24)} T ${h%24} Std.`;
+  const h=Math.max(0,Math.round((end-now)/36e5)); $('#countdown').textContent=`Monat endet in ${Math.floor(h/24)} T ${h%24} Std.`;
   $('#lbTabs').innerHTML=[['mon','Monat'],['day','Heute'],['week','Woche'],['all','Depotwert']].map(([k,l])=>`<button class="chip ${ui.lb===k?'on':''}" data-lb="${k}">${l}</button>`).join('');
   const k = LBKEY[ui.lb]||'eq';
-  $('#leaderboard').innerHTML = ranked(ui.lb).map((r,i)=>`<button class="lbr ${r.me?'mine':''}" ${r.me?'data-go="depot"':`data-person="${r.id}"`}>
+  const rows=ranked(ui.lb).filter(r=>r.me||r.trades>0||r.tot!==0);   // Gäste ohne Trade stehen nicht in der Liste
+  const mi=rows.findIndex(r=>r.me), me=rows[mi];
+  $('#lbMine').hidden=!me; if(me){ const ahead=mi>0?rows[mi-1]:null;
+    $('#lbMine').innerHTML=`<div class="row" style="grid-template-columns:auto 1fr auto;padding:0"><span class="logo" style="background:var(--gold-grad);color:#1a1405">${mi+1}</span><span class="n"><b>Ihr Platz: ${mi+1} von ${rows.length}</b><small>${me.trades>0?(ahead?`Ihnen fehlen ${nf((ahead[k]-me[k])*100,2)} Prozentpunkte auf Platz ${mi}.`:'Sie führen. Halten Sie Ihr Risiko im Griff.'):'Noch kein Trade. Mit der ersten Order sind Sie in der Wertung.'}</small></span><b class="num ${cls(me[k])}">${k==='eq'?eur(me.eq,0):pct(me[k],2)}</b></div>`; }
+  $('#leaderboard').innerHTML = rows.map((r,i)=>`<button class="lbr ${r.me?'mine':''}" ${r.me?'data-go="depot"':`data-person="${r.id}"`}>
     <span class="rk">${medal(i+1)}</span>${avatar(r)}
     <span class="nm"><b>${esc(r.me?r.name+' (Sie)':r.name)}${S.follow[r.id]?' <span class="muted" style="font-size:11px">· folge ich</span>':''}</b><small>${esc(r.sub)}</small></span>
     <span class="vv num">${k==='eq'?`<b>${eur(r.eq,0)}</b><small class="${cls(r.tot)}">${pct(r.tot,1)}</small>`:`<b class="${cls(r[k])}">${pct(r[k],2)}</b><small class="muted">${eur(r.eq,0)}</small>`}</span></button>`).join('');

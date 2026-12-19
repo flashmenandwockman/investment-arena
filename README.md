@@ -13,7 +13,7 @@ Idee, Konzept und alle Funktionen im Überblick: [docs/KONZEPT.md](docs/KONZEPT.
 | **Anmeldung** | Eigene Konten (E-Mail + Passwort), „Demo ausprobieren“ ohne Registrierung, vorbereitet: „Mit Free Homes anmelden“ (Keycloak) |
 | **Märkte** | Oben die Suche nach jeder US-Aktie und jedem US-ETF, darunter **Aktuell** (drei Einträge: zwei Nachrichten mit Wirkung auf Kurse und Wirtschaft, als dritter dezent der neueste Beitrag von Florian Homm aus Free Homes im selben Stil, der vierte Eintrag unscharf, „Mehr aktuelle News laden“ zeigt alle; alle 240 Minuten aktualisiert), dann ein zweiter Suchschlitz und die **Kurse** in der Übersicht: die heute beliebtesten Titel der Arena je Gruppe (3 Aktien, 2 Rohstoffe, 2 ETFs, 2 Kryptowerte, berechnet aus Positionen, Orders, Watchlists und Aufrufen aller Mitglieder, alle 10 Minuten), auf Wunsch alle 22 Werte mit Filtern, darunter das Smart-Money-Radar. Long, Short, Hebel, Optionen (Profi-Modus), Stop-Loss |
 | **Aktuell** | Überschriften von tagesschau.de (RSS, `NEWS_FEEDS`) und Finnhub-Marktnachrichten, nach Stichworten (Notenbanken, Zinsen, Inflation, Zölle, Öl, Quartalszahlen, Indizes) gewichtet, nur Überschrift, Quelle, Zeit und Link; englische Meldungen mit Kennzeichnung |
-| **Chancen des Tages (Discovery Engine)** | Jeden Abend um 22:40 Berlin nach US-Börsenschluss scannt der Server fünf Anlageklassen: US-Aktien (Tagesverlierer-Screening über den ganzen Markt mit Liquiditätsfilter und Fundamentaldaten), deutsche Aktien (DAX, MDAX, SDAX, TecDAX und Nebenwerte), ETFs (44 Märkte und Branchen), Rohstoffe (16 Märkte) und Devisen (12 Paare). Jeder Kandidat bekommt 0 bis 100 Punkte, eine Risikoklasse, „Warum auffällig“ und „Was Sie daraus machen können“. Trends je Bereich aus den ETF-Gruppen. Die Tracking Engine misst jeden Kandidaten ab Entdeckung (Bilanz mit Trefferquote). Slider je Anlageklasse über dem Smart-Money-Radar |
+| **Chancen des Tages (Discovery Engine)** | Jeden Abend um 22:40 Berlin nach US-Börsenschluss scannt der Server sechs Anlageklassen: US-Aktien (Tagesverlierer-Screening über den ganzen Markt mit Liquiditätsfilter und Fundamentaldaten), deutsche Aktien (DAX, MDAX, SDAX, TecDAX und Nebenwerte), ETFs (44 Märkte und Branchen), Rohstoffe (16 Märkte) und Devisen (12 Paare). Jeder Kandidat bekommt 0 bis 100 Punkte, eine Risikoklasse, „Warum auffällig“ und „Was Sie daraus machen können“. Trends je Bereich aus den ETF-Gruppen. Die Tracking Engine misst jeden Kandidaten ab Entdeckung (Bilanz mit Trefferquote). Slider je Anlageklasse über dem Smart-Money-Radar |
 | **Smart-Money-Radar** | Insider-Käufe/-Verkäufe je Titel (Finnhub) und **marktweit aus den Form-4-Originalmeldungen der SEC** (alle 30 Minuten: Käufer, Titel, Stück, Preis, Summe), Großinvestoren aus 13F, Analystenkonsens, Quartalstermine, ungewöhnliches Volumen, News, dazu **Stimmen aus Notenbanken und Research** (Fed, EZB, Hussman Funds, MarketWatch per RSS, stündlich, `SMART_FEEDS`) |
 | **Florian Homm aus Free Homes** | Die täglichen Postings und das Wochenvideo von Florian Homm aus Free Homes, untergemischt in die Radar-Karten und im Smart-Money-Feld je Titel. **Inhalt, Chart und Video nur für Free-Homes-Mitglieder**, alle anderen sehen eine unscharfe Karte mit Schloss. Jede Meldung verweist auf den Homm Long Short Börsenbrief |
 | **Kurs-Charts** | Zeiträume 24h, Woche, Monat, Jahr und Max (5 Jahre); beim Darüberfahren oder Tippen erscheinen Kurs, Veränderung und Zeitpunkt |
@@ -24,7 +24,7 @@ Idee, Konzept und alle Funktionen im Überblick: [docs/KONZEPT.md](docs/KONZEPT.
 | **Scouting & Talents** | Nachricht von Florian Homm, Talent-Score, Stufen bis zum Pitch beim Analystenteam, Vorstellung mit Einwilligung, Scouting-Board für Admins |
 | **Depot im Detail** | Tippen auf den Depotkasten im Bereich Depot: Rendite seit Start, Verlauf gegen MSCI World (Start = 100), Aufteilung nach Aktien, ETFs, Rohstoffen, Indizes, Krypto, Fonds und Bargeld, Monatsrenditen, größter Rückgang, Trefferquote, Sharpe Ratio, bester und schwächster Trade |
 | **Mein Konto** | Profiltext (wie bei den Gründungsmitgliedern, z. B. „Azubi, 20 · Krypto & Tech“), Liste „Ich folge“ mit Profilen, eigene Watchlist |
-| **Arena** | Ranglisten (Monat, Heute, Woche, Depotwert), Monatspreise (Short-Selling-Kurs, Börsenbrief-Abo, Free-Homes-Abo, Partnerpreise), Level, Abzeichen, Aktivitätsserie, Trader-Profile mit aufklappbarem Depot, Folgen |
+| **Arena** | Ranglisten (Monat, Heute, Woche, Depotwert), Monatswertung (Preise vorerst zurückgestellt), Level, Abzeichen, Aktivitätsserie, Trader-Profile mit aufklappbarem Depot, Folgen |
 | **Florian als Coach** | Erklärtexte an jeder Stelle, Tonspuren als MP3 (Fallback: Browser-Stimme), 13 Lektionen |
 | **Lernen** | Jede Lektion öffnet ein Fenster mit Florians Erklärung, Tonspur, einer passenden Übung im Simulator (z. B. „Jetzt einen Short probieren: Tesla“) und der Vertiefung in der Free Homes Academy. Darunter die 9 Module der Academy mit allen Lektions-Einleitungen zum Aufklappen und Link zur Academy (`ACADEMY_URL`) |
 | **Desktop und Tablet** | Ab 760 px breitere Spalte, ab 1100 px Navigation links, Inhalt in der Mitte, Depotkasten und Coach rechts als feste Spalte; Fenster öffnen als Dialog in der Mitte |
@@ -228,7 +228,7 @@ Die Sätze stehen in `server/game.js` (`COSTS`) und werden über `/api/config` a
 
 ## Florians Tonspuren
 
-MP3-Dateien mit den Namen aus [`public/audio/AUFNAHMELISTE.md`](public/audio/AUFNAHMELISTE.md) in `public/audio/` legen (34 Texte). Die App erkennt sie automatisch; fehlt eine Datei, liest die Browser-Stimme vor. Im Docker-Betrieb ist der Ordner eingebunden (`/opt/investment-arena/public/audio/`), ein neuer Build ist nicht nötig.
+MP3-Dateien mit den Namen aus [`public/audio/AUFNAHMELISTE.md`](public/audio/AUFNAHMELISTE.md) in `public/audio/` legen (35 Texte). Die App erkennt sie automatisch; fehlt eine Datei, liest die Browser-Stimme vor. Im Docker-Betrieb ist der Ordner eingebunden (`/opt/investment-arena/public/audio/`), ein neuer Build ist nicht nötig.
 
 Erzeugung mit ElevenLabs (geklonte Stimme von Florian Homm, Modell `eleven_multilingual_v2`):
 
@@ -300,7 +300,7 @@ server/        Node-Server ohne Framework (http, node:sqlite)
   popular.js   Beliebteste Titel des Tages für die Kursübersicht (ohne Daten: Top des Quartals)
   insiders.js  Insiderkäufe und -verkäufe marktweit aus SEC Form 4, alle 30 Minuten
   voices.js    Stimmen aus Notenbanken und Research (RSS), stündlich
-  research.js  Discovery und Tracking Engine: tägliche Recherche in fünf Anlageklassen
+  research.js  Discovery und Tracking Engine: tägliche Recherche in sechs Anlageklassen
   universe.js  Universum der Recherche (deutsche Aktien, ETFs, Rohstoffe, Devisen)
   copy.js      Copy Trading und Kennzahlen (Rendite, Risiko, Kopierer)
   arenas.js    Private Arenen, Arena-Depots, Feed, Gruppen-Liga
@@ -317,7 +317,7 @@ test/          API-Tests (node --test)
 ## Vor dem öffentlichen Start
 
 - [ ] Yahoo durch lizenzierten Kursanbieter ersetzen, Finnhub-Anzeigerechte klären
-- [ ] Impressum, Datenschutzerklärung und Teilnahmebedingungen für Preise verlinken
+- [ ] Impressum und Datenschutzerklärung verlinken (Teilnahmebedingungen erst, wenn Preise ausgelobt werden)
 - [ ] Erklärtexte von Florian Homm freigeben lassen, Tonspuren einspielen
 - [ ] Keycloak-Client bei Free Homes anlegen lassen
 - [ ] Datensicherung der Datenbank einrichten

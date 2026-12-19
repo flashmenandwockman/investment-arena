@@ -133,7 +133,7 @@ function textStock(c, f, cls) {
   else if (good && c.fromHigh <= -0.25) act.push('Qualität mit Rücksetzer: auf die Watchlist, Einstieg in zwei bis drei Schritten statt auf einmal.');
   else if (good) act.push('Solides Unternehmen nach einem schwachen Tag: beobachten, bei Stabilisierung über dem Tagestief einsteigen.');
   else if (f.netMargin != null && f.netMargin < 0 && c.fromHigh <= -0.4) act.push('Verlustbringer im Abwärtstrend: eher Short-Kandidat als Schnäppchen. Nur mit engem Stop.');
-  else act.push('Grund für den Kursrutsch prüfen (Zahlen, Prognose, Branche). Ohne klaren Grund: abwarten, nicht ins fallende Messer greifen.');
+  else act.push('Grund für den Kursrutsch prüfen (Zahlen, Prognose, Branche). Ohne klaren Grund: abwarten, nicht gegen den laufenden Abwärtstrend kaufen.');
   act.push(PRAXIS);
   return {why: why.join(' · '), action: act.join(' ')};
 }
@@ -171,7 +171,7 @@ function textFx(c, name) {
 
 function textCrypto(c, name) {
   const why = `${name}: ${fmtP(pc(c.d1))} am Tag, ${fmtP(pc(c.w1))} in der Woche, ${fmtP(pc(c.m1))} im Monat, ${fmtP(pc(c.fromHigh))} unter dem Jahreshoch, Schwankung ${Math.round(pc(c.vol30))} % p. a.`;
-  let action = c.d1 <= -0.05 ? 'Starker Tagesverlust. Krypto fällt meist mit dem Risikoappetit (Nasdaq, Hebelabbau): Nicht ins fallende Messer greifen, auf Stabilisierung über mehrere Tage warten.'
+  let action = c.d1 <= -0.05 ? 'Starker Tagesverlust. Krypto fällt meist mit dem Risikoappetit (Nasdaq, Hebelabbau): Nicht gegen den laufenden Abwärtstrend kaufen, auf Stabilisierung über mehrere Tage warten.'
     : c.d1 >= 0.05 ? 'Starker Tagesgewinn. Prüfen, ob eine Nachricht (ETF-Zuflüsse, Regulierung, Notenbank) dahintersteht; ohne Grund sind solche Sprünge oft Short-Squeezes und werden zurückgenommen.'
     : c.fromHigh <= -0.4 ? 'Weit unter dem Hoch. Bitcoin hat jeden Zyklus 50 bis 80 Prozent verloren und sich erholt; Altcoins nicht immer. Nur Kapital einsetzen, dessen Totalverlust verkraftbar ist.'
     : c.fromHigh >= -0.03 ? 'Nahe am Jahreshoch: Trendfolge möglich, aber die Volatilität ist drei- bis fünfmal so hoch wie bei Aktien. Positionsgröße klein, Stop weit genug.'

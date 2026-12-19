@@ -10,7 +10,7 @@ public/index.html    Die App: eine Datei, alle Texte von Florian (TIPS, LESSONS,
 public/start.html    Öffentliche Startseite unter /start
 public/glossar.json  Glossar: Begriffe, Erklärungen, Verweise auf Lektionen  ← vom Kollegen zu pflegen
 public/workshop.json Praxis-Workshop (299 €): Titel, Preis, Link, Module     ← vom Kollegen zu pflegen
-public/audio/        Tonspuren (MP3), Aufnahmeliste mit allen 34 Texten      ← vom Kollegen zu erzeugen
+public/audio/        Tonspuren (MP3), Aufnahmeliste mit allen 35 Texten      ← vom Kollegen zu erzeugen
 public/img/          Bilder (Florian, Vorschaubilder für Links)
 scripts/             tts-elevenlabs.js (Tonspuren), snapshot.js (Offline-Kurse), admin.js (Adminrechte)
 server/fallback/     Mitgelieferte Daten für Offline-Betrieb und Tests
@@ -73,7 +73,7 @@ Was fehlt, schaltet den jeweiligen Baustein ab oder nutzt die Fallback-Daten; di
 
 ## 4. Tonspuren mit ElevenLabs erzeugen
 
-Die App spielt zu jeder Erklärung `public/audio/<schlüssel>.mp3`, wenn die Datei vorhanden ist, sonst liest die Browser-Stimme den Text vor. Die 34 Texte und Dateinamen stehen in `public/audio/AUFNAHMELISTE.md`. Die Dateinamen dürfen nicht geändert werden.
+Die App spielt zu jeder Erklärung `public/audio/<schlüssel>.mp3`, wenn die Datei vorhanden ist, sonst liest die Browser-Stimme den Text vor. Die 35 Texte und Dateinamen stehen in `public/audio/AUFNAHMELISTE.md`. Die Dateinamen dürfen nicht geändert werden.
 
 ```bash
 ELEVENLABS_API_KEY=... ELEVENLABS_VOICE_ID=... npm run tts                     # alle fehlenden Dateien
@@ -92,7 +92,7 @@ Arbeitsablauf bei Textänderungen:
 
 `scripts/tonspuren-elevenlabs-standalone.js` ist dieselbe Erzeugung ohne Repository (Texte eingebettet), für Zulieferer ohne Zugriff auf den Code.
 
-Zuletzt geänderter Text: `welcomePro` (ergänzt: „bei Devisen bis zweihundert“). Zuletzt hinzugekommen: `costs`.
+Zuletzt geänderter Text: `welcomePro` (ergänzt: „bei Devisen bis zweihundert“). Zuletzt hinzugekommen: `costs` und `chancen` (Leitfaden zu den Chancen des Tages). Geändert: `lev` (ohne „Messer“).
 
 ## 5. Glossar pflegen und verlinken
 
@@ -141,7 +141,7 @@ Alle Erklärtexte liegen in `public/index.html`:
 
 | Objekt | Inhalt |
 |---|---|
-| `TIPS` | 34 Kurztexte (Handelsblatt, Coach, Lektionen); identisch mit der Aufnahmeliste |
+| `TIPS` | 35 Kurztexte (Handelsblatt, Coach, Lektionen); identisch mit der Aufnahmeliste |
 | `LESSONS` | 15 Lektionen: Schlüssel und Titel |
 | `LESSON_DEEP` | Vertiefung je Lektion: Module der Free Homes Academy |
 | `LESSON_TRY` | Übungsvorschlag je Lektion („Hebel ausprobieren: NVIDIA“) |
