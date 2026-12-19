@@ -107,7 +107,7 @@ function leaderboard(meId) {
     const eq = game.equity(u.st, 'now', funds.navOf), prev = game.equity(u.st, 'prev', funds.navOf);
     const wk = eq / copy.baseline(u.userId, ps.week) - 1, mon = eq / copy.baseline(u.userId, ps.month) - 1;
     return {id: u.userId, name: u.name, sub: u.isBot ? 'Gründungsmitglied' + (u.bio ? ' · ' + u.bio : '') : (u.bio || (u.provider === 'freehomes' ? 'Free-Homes-Mitglied' : 'Mitglied')), color: u.color,
-      eq, day: prev ? eq / prev - 1 : 0, wk, mon, tot: eq / config.startCash - 1, me: u.userId === meId, bot: u.isBot, trades: (u.st.history || []).length + (u.st.positions || []).length, badges: Object.keys(u.st.badges || {})};
+      eq, day: prev ? eq / prev - 1 : 0, wk, mon, tot: eq / config.startCash - 1, me: u.userId === meId, bot: u.isBot, trades: (u.st.hist || []).length + (u.st.pos || []).length, badges: Object.keys(u.st.badges || {})};
   });
 }
 const qUser = db.prepare('SELECT * FROM users WHERE id = ?');

@@ -163,6 +163,7 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:10p
 /* Nav */
 .nav{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:rgba(5,7,15,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line)}
 .nav-in{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:2px}
+.nav button.sub{display:none}
 .nav button{height:56px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11.5px;font-weight:600;color:var(--muted);position:relative}
 .nav button svg{width:22px;height:22px}
 .nav button.on{color:var(--gold-p);background:rgba(198,164,108,.1)}
@@ -576,7 +577,7 @@ details.lsn p b{color:var(--text);font-weight:600}
   #rail .hero{margin-top:14px}
   .nav{position:fixed;left:max(16px,calc(50% - 630px + 16px));top:110px;right:auto;bottom:auto;width:200px;padding:0;background:none;border:0;backdrop-filter:none;-webkit-backdrop-filter:none}
   .nav-in{display:flex;flex-direction:column;gap:6px;max-width:none}
-  .nav button{flex-direction:row;justify-content:flex-start;gap:12px;height:46px;padding:0 14px;font-size:14px;border:1px solid transparent} .nav button.on{border-color:var(--line-gold)} .nav button svg{width:20px;height:20px}
+  .nav button{flex-direction:row;justify-content:flex-start;gap:12px;height:46px;padding:0 14px;font-size:14px;border:1px solid transparent} .nav button.on{border-color:var(--line-gold)} .nav button.sub{display:flex;height:40px;margin-left:18px;font-size:13.5px} .nav button svg{width:20px;height:20px}
   .badge{position:static;margin-left:auto}
   .sheet{left:50%;right:auto;bottom:auto;top:50%;width:min(760px,92vw);max-height:88vh;transform:translate(-50%,-50%) scale(.98);opacity:0;pointer-events:none;border-radius:24px;border:1px solid var(--line-gold);padding:14px 28px 28px;transition:transform .3s var(--ease),opacity .3s var(--ease)}
   .sheet.on{transform:translate(-50%,-50%);opacity:1;pointer-events:auto} .sheet .grab{display:none} .sheet-in{max-width:none}
@@ -795,7 +796,7 @@ main{animation:pagein .28s ease-out} @keyframes pagein{from{opacity:0;transform:
     <section id="arGlobal">
     <div class="sec-h"><h2>Rangliste</h2><span class="muted num" style="font-size:12px" id="countdown"></span></div>
     <p class="sec-sub">Gewertet wird die Rendite im Kalendermonat, long oder short, im Hauptdepot. Gäste ohne Trade erscheinen erst mit der ersten Order.</p>
-    <div class="card" id="lbMine" style="margin-bottom:12px" hidden></div>
+    <div id="lbMine" style="margin-bottom:12px" hidden></div>
     <div class="chips" id="lbTabs"></div>
     <div class="lb" id="leaderboard"></div>
     <p class="fine">Tippen Sie auf einen Trader, um sein Profil zu sehen. Gründungsmitglieder sind Beispiel-Profile, die täglich handeln.</p>
@@ -854,6 +855,7 @@ main{animation:pagein .28s ease-out} @keyframes pagein{from{opacity:0;transform:
   <button data-tab="depot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M8 6V4h8v2"/></svg>Depot<span class="badge" id="navBadge" hidden>0</span></button>
   <button data-tab="fonds"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v1.5M12 19.5V21M3 12h1.5M19.5 12H21"/><path d="M16.2 7.8l-2.6 6-6 2.6 2.6-6z" fill="currentColor" stroke="none"/></svg>Entdecken</button>
   <button data-tab="arena"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>Arena</button>
+  <button class="sub" data-tab="arena" data-seg="talents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Talente</button>
   <button data-tab="lernen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8l10-5 10 5-10 5z"/><path d="M6 10v5c3 2.5 9 2.5 12 0v-5"/></svg>Lernen</button>
 </div></nav>
 
@@ -1728,7 +1730,7 @@ function renderArena(){
   const rows=ranked(ui.lb).filter(r=>r.me||r.trades>0||r.tot!==0);   // Gäste ohne Trade stehen nicht in der Liste
   const mi=rows.findIndex(r=>r.me), me=rows[mi];
   $('#lbMine').hidden=!me; if(me){ const ahead=mi>0?rows[mi-1]:null;
-    $('#lbMine').innerHTML=`<div class="row" style="grid-template-columns:auto 1fr auto;padding:0"><span class="logo" style="background:var(--gold-grad);color:#1a1405">${mi+1}</span><span class="n"><b>Ihr Platz: ${mi+1} von ${rows.length}</b><small>${me.trades>0?(ahead?`Ihnen fehlen ${nf((ahead[k]-me[k])*100,2)} Prozentpunkte auf Platz ${mi}.`:'Sie führen. Halten Sie Ihr Risiko im Griff.'):'Noch kein Trade. Mit der ersten Order sind Sie in der Wertung.'}</small></span><b class="num ${cls(me[k])}">${k==='eq'?eur(me.eq,0):pct(me[k],2)}</b></div>`; }
+    $('#lbMine').innerHTML=`<div class="row" style="grid-template-columns:auto 1fr auto"><span class="logo" style="background:var(--gold-grad);color:#1a1405">${mi+1}</span><span class="n"><b>Ihr Platz: ${mi+1} von ${rows.length}</b><small>${me.trades>0?(ahead?`Ihnen fehlen ${nf((ahead[k]-me[k])*100,2)} Prozentpunkte auf Platz ${mi}.`:'Sie führen. Halten Sie Ihr Risiko im Griff.'):'Noch kein Trade. Mit der ersten Order sind Sie in der Wertung.'}</small></span><b class="num ${cls(me[k])}">${k==='eq'?eur(me.eq,0):pct(me[k],2)}</b></div>`; }
   $('#leaderboard').innerHTML = rows.map((r,i)=>`<button class="lbr ${r.me?'mine':''}" ${r.me?'data-go="depot"':`data-person="${r.id}"`}>
     <span class="rk">${medal(i+1)}</span>${avatar(r)}
     <span class="nm"><b>${esc(r.me?r.name+' (Sie)':r.name)}${S.follow[r.id]?' <span class="muted" style="font-size:11px">· folge ich</span>':''}</b><small>${esc(r.sub)}</small></span>
@@ -2465,6 +2467,7 @@ $('#tlBoard').addEventListener('click',async e=>{ const f=e.target.closest('[dat
 
 /* ---------- Arena-Bereich: Reiter ---------- */
 function setArenaSeg(k){ ui.aseg=k; $$('[data-aseg]').forEach(b=>b.classList.toggle('on',b.dataset.aseg===k));
+  $$('.nav [data-tab="arena"]').forEach(b=>b.classList.toggle('on',(b.dataset.seg||'global')===k));   // Menüpunkt Talente (Desktop)
   $('#arGlobal').hidden=k!=='global'; $('#arMine').hidden=k!=='mine'; $('#arTalents').hidden=k!=='talents';
   if(k==='mine'){ loadArenas().then(()=>{ renderMine(); renderBooks(); }); coach('arenas'); }
   if(k==='talents'){ loadTalents().then(renderTalents); coach('talents'); }
@@ -2649,7 +2652,8 @@ document.addEventListener('click',e=>{
   if(t.closest('#pfolioBtn')||(t.closest('#hero')&&ui.tab==='depot'&&!t.closest('.rankline'))){ openPortfolio(); return; }
   const ps=t.closest('[data-pfo]'); if(ps){ pfoTab=ps.dataset.pfo; renderPortfolio(); return; }
   const g=t.closest('[data-tab],[data-go]'); if(g){ const tab=g.dataset.tab||g.dataset.go; ui.tab=tab;
-    $$('.nav [data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
+    $$('.nav [data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab&&!b.dataset.seg));
+    if(tab==='arena') setArenaSeg(g.dataset.seg||'global');
     ['markt','depot','fonds','arena','lernen'].forEach(k=>{ const el=$('#tab-'+k); el.hidden=k!==tab; if(k===tab){ el.style.animation='none'; void el.offsetWidth; el.style.animation=''; } });
     const wide=matchMedia('(min-width:1100px)').matches;   // Desktop: Depotkasten bleibt rechts in jedem Bereich
     $('#hero').hidden=!wide&&!(tab==='markt'||tab==='depot'); $('#hero').classList.toggle('tap',tab==='depot'); $('#heroHint').hidden=tab!=='depot';

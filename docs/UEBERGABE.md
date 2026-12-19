@@ -36,7 +36,62 @@ cd investment-arena && git archive --format=zip -o ../investment-arena.zip HEAD
 
 Nichts im Repository enthält Geheimnisse. Alle Schlüssel kommen aus der `.env` (siehe Abschnitt 3).
 
-## 2. Lokal starten und prüfen
+## 2. Schritt für Schritt: Implementierung beim Kollegen
+
+Reihenfolge, mit der die Arena in etwa einer Stunde läuft. Jeder Schritt lässt sich einzeln prüfen.
+
+1. **Repository übernehmen** (Abschnitt 1, Variante A oder B) und auf dem eigenen Rechner `npm ci` ausführen. Node.js 22.13 oder neuer ist Pflicht, weil die Datenbank das eingebaute `node:sqlite` nutzt.
+2. **Offline starten:** `npm run dev`, dann http://localhost:8080 öffnen. Es erscheinen mitgelieferte Kurse, Nachrichten und Chancen des Tages aus `server/fallback/`. Damit lässt sich die ganze App ohne einen einzigen Schlüssel ansehen.
+3. **Tests laufen lassen:** `npm test`. Erwartet: 23 bestanden.
+4. **`.env` anlegen:** `cp .env.example .env`, dann die Werte aus Abschnitt 3 eintragen. Für Live-Kurse reicht zunächst `FINNHUB_KEY` und `BASE_URL`.
+5. **Live starten:** `set -a && . ./.env && set +a && npm start`. Danach Abschnitt 2a prüfen: Laden Kurse, Nachrichten und Recherche?
+6. **Tonspuren erzeugen** (Abschnitt 4) und in `public/audio/` ablegen.
+7. **Glossar und Workshop** (Abschnitte 5 und 6) anpassen: Link zum eigenen Glossar, Buchungsseite des Workshops, Module abgleichen.
+8. **Server aufsetzen** (Abschnitt 8): Domain in `Caddyfile`, `.env` auf dem Server, `docker compose up -d --build`.
+9. **Free Homes anbinden** (Abschnitt 9): Keycloak-Client und Feed-Zugang, sobald Alex die Daten liefert. Bis dahin läuft die App mit E-Mail-Konten und Demo-Zugang.
+
+### 2a. Prüfen, dass Nachrichten und alle Kursdaten geladen werden
+
+Die App holt ihre Daten selbst, ohne Cron-Jobs von außen. Beim Start und danach in festen Abständen:
+
+| Daten | Quelle | Schlüssel nötig? | Takt | Prüfen mit |
+|---|---|---|---|---|
+| US-Aktien, ETFs in Echtzeit | Finnhub | `FINNHUB_KEY` (kostenlos) | alle 30 s | `/api/quotes` |
+| DAX-Werte, Indizes, Rohstoffe, Devisen, ETFs | Yahoo Finance | nein | alle 30 s | `/api/quotes`, `/api/chart?sym=…` |
+| Krypto (BTC, ETH …) | Kraken über `ccxt` | nein | alle 30 s | `/api/quotes` |
+| Suche nach beliebigen Titeln | Yahoo Finance, Finnhub | nein | bei Eingabe | Suchfeld in der App |
+| Nachrichten „Aktuell“ | RSS (`NEWS_FEEDS`, Standard tagesschau Wirtschaft) und Finnhub | nein | alle 240 min | `/api/news` |
+| Stimmen (Fed, EZB, Research) | RSS (`SMART_FEEDS`) | nein | stündlich | `/api/smart` |
+| Insider je Titel, Analysten, Quartalstermine | Finnhub | `FINNHUB_KEY` | alle 30 min | `/api/radar` |
+| Insider marktweit, Großinvestoren | SEC EDGAR (Form 4, 13F) | `SEC_USER_AGENT` mit Kontakt-E-Mail (Pflicht der SEC) | 30 min / 12 h | `/api/smart`, `/api/discover` |
+| Chancen des Tages | Yahoo Screener, Finnhub Fundamentaldaten | `FINNHUB_KEY` für Kennzahlen | täglich 22:40 Berlin, Prüfung alle 15 min | `/api/research` |
+| Postings von Florian Homm | Free-Homes-App | `FREEHOMES_FEED_TOKEN` oder Konto | alle 30 min | `/api/homm` |
+
+Schnellprüfung nach dem Start:
+
+```bash
+curl -s http://localhost:8080/healthz
+```
+
+Die Antwort zeigt `market.live` (Kurse kommen live), `radar` und `news.live` mit `updatedAt`. Steht dort `live: false`, läuft die App mit Fallback-Daten; die Ursache steht im Server-Log (`docker compose logs -f app` bzw. die Konsole bei `npm start`).
+
+```bash
+curl -s http://localhost:8080/api/quotes | head -c 600
+curl -s http://localhost:8080/api/news | head -c 600
+curl -s http://localhost:8080/api/research | head -c 600
+```
+
+Typische Ursachen, wenn etwas leer bleibt:
+
+- `MARKET_OFFLINE=1` in der `.env`: schaltet alle externen Abrufe ab. Für den Betrieb auf `0` setzen.
+- Kein `FINNHUB_KEY`: US-Kurse kommen dann verzögert über Yahoo, Insider und Analysten fehlen.
+- Firewall oder Proxy blockt `finnhub.io`, `query1.finance.yahoo.com`, `query2.finance.yahoo.com`, `fc.yahoo.com`, `api.kraken.com`, `www.sec.gov`, `data.sec.gov`, `api.openfigi.com`, `www.tagesschau.de`, `app.free-homes.de`, `keycloak.free-homes.de` und die Hosts in `SMART_FEEDS` (Fed, EZB, Hussman, Dow Jones). Diese Adressen müssen ausgehend erreichbar sein. Hinter einem Proxy zusätzlich `HTTPS_PROXY` und `NODE_USE_ENV_PROXY=1` setzen.
+- Die erste Recherche der Chancen des Tages läuft beim ersten Start ohne Daten sofort, danach täglich um 22:40 Berlin. Vorher werden die Fallback-Kandidaten angezeigt.
+- Die redaktionellen Einordnungen („Einordnung der Redaktion“) kommen nicht automatisch. Sie werden mit `RESEARCH_TOKEN` über `POST /api/admin/research/note` gesetzt; in unserem Betrieb macht das eine tägliche Aufgabe um 7:35 Uhr. Ohne diese Aufgabe zeigt die App nur die automatische Einordnung, das ist in Ordnung.
+
+Fallback-Daten auffrischen (optional, damit Offline-Demo und Tests aktuelle Kurse zeigen): `FINNHUB_KEY=... npm run snapshot` schreibt neue Dateien nach `server/fallback/`.
+
+## 2b. Lokal starten und prüfen (Kurzform)
 
 Voraussetzung: Node.js 22.13 oder neuer.
 
