@@ -201,7 +201,7 @@ async function screenUS() {
     const c = {sym: r.symbol, name: r.longName || r.shortName || r.symbol, cur: r.currency || 'USD', price: r.regularMarketPrice, d1: r.regularMarketChangePercent / 100, w1: null, m1: null, m3: null,
       y1: (r.fiftyTwoWeekChangePercent || 0) / 100, fromHigh: r.fiftyTwoWeekHighChangePercent || 0, fromLow: r.fiftyTwoWeekLowChangePercent || 0, vol30: f.beta ? Math.min(1.2, 0.25 * f.beta) : 0.4, avgVol: r.averageDailyVolume3Month, turnover: r.averageDailyVolume3Month * r.regularMarketPrice};
     const sc = scoreStock(c, f), t = textStock(c, f, 'us');
-    out.push({cls: 'us', sym: c.sym, name: c.name, cur: c.cur, price: c.price, score: sc.score + (f.target ? 3 : 0), parts: sc.parts, risk: riskOf(c, f), fundamentals: sc.fundamentals, metrics: {d1: pc(c.d1), y1: pc(c.y1), fromHigh: pc(c.fromHigh), mcap: f.mcap, fwdPE: f.fwdPE, pe: f.pe, revGrowth: f.revGrowth, netMargin: f.netMargin, roe: f.roe, debtEq: f.debtEq, industry: f.industry, rating: f.rating, turnover: c.turnover}, ...t, tradable: true});
+    out.push({cls: 'us', sym: c.sym, name: c.name, cur: c.cur, price: c.price, score: Math.min(100, sc.score + (f.target ? 3 : 0)), parts: sc.parts, risk: riskOf(c, f), fundamentals: sc.fundamentals, metrics: {d1: pc(c.d1), y1: pc(c.y1), fromHigh: pc(c.fromHigh), mcap: f.mcap, fwdPE: f.fwdPE, pe: f.pe, revGrowth: f.revGrowth, netMargin: f.netMargin, roe: f.roe, debtEq: f.debtEq, industry: f.industry, rating: f.rating, turnover: c.turnover}, ...t, tradable: true});
   }
   return out.sort((a, b) => b.score - a.score).slice(0, 5);
 }
